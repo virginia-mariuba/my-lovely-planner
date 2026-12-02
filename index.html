@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4c9da">
+<title>My Lovely Planner ♡</title>
+<style>
+:root{--pink:#f4c9da;--rose:#a45175;--ink:#75465b;--muted:#a76d86;--bg:#fff3f8;--white:#fff;--lilac:#f0e4f7;--peach:#fff0d9;--green:#e5f0e9;--shadow:0 8px 28px #b76c8d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:ui-rounded,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.hidden{display:none!important}
+.app{max-width:1180px;margin:auto;padding:28px 22px 60px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}.brand{font-family:Georgia,serif;font-size:34px;color:#9b4f72;margin:5px 0}.flower{width:54px;height:54px;border-radius:50%;background:#f9d7e5;display:grid;place-items:center;font-size:27px}
+.head-right{display:flex;align-items:center;gap:12px}
+.hero{background:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:20px}.hero h2{font-family:Georgia,serif;font-size:26px;margin:5px 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.5}.stats{display:flex;gap:10px;margin-top:18px}.stat{background:#fce4ee;border-radius:14px;padding:12px 16px;min-width:110px}.stat:nth-child(2){background:var(--lilac)}.stat:nth-child(3){background:var(--peach)}.stat b{display:block;font-size:23px;color:var(--rose)}.stat span{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:20px}.sidebar,.content{background:#fff;border-radius:22px;padding:17px;box-shadow:var(--shadow)}.side-title{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:bold;margin:5px 8px 12px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:#89536d;font-size:14px;cursor:pointer}.nav button:hover,.nav button.active{background:#f4d4e2;color:#914d6d;font-weight:700}.content{min-height:520px;padding:24px}.content h2{font: bold 26px Georgia,serif;color:#984f71;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.card{background:#fff9fb;border:1px solid #f7e5ed;border-radius:17px;padding:17px;margin:12px 0}.card h3{font-size:15px;margin:0 0 12px;color:#91536f}.week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.day{background:#fceaf1;border-radius:12px;padding:13px 8px;text-align:center}.day b{display:block;color:#a65b7b;font-size:12px}.day span{display:block;font-size:12px;color:#98637b;margin-top:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border-radius:15px;padding:17px;background:#fce4ee}.tile:nth-child(4n+2){background:var(--lilac)}.tile:nth-child(4n+3){background:var(--peach)}.tile:nth-child(4n){background:var(--green)}.tile strong{display:block;margin:7px 0 4px}.tile small{color:#916b7d}
+input,textarea,select{font:inherit;border:1px solid #efd5e0;border-radius:10px;padding:10px;background:white;color:var(--ink);width:100%;outline-color:#d78eac}textarea{resize:vertical;min-height:100px}
+button.action{border:0;border-radius:10px;background:#d78eac;color:white;font-weight:700;padding:10px 15px;cursor:pointer}button.action:disabled{opacity:.6;cursor:default}button.soft{border:1px solid #efd5e0;border-radius:10px;background:white;color:var(--rose);padding:9px 12px;cursor:pointer}
+.row{display:flex;gap:9px;align-items:center}.row input{flex:1}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f4e4eb}.task:last-child{border:0}.task input{width:auto}.task.done span{text-decoration:line-through;color:#b99aaa}.task span{flex:1;font-size:14px}.muted{font-size:12px;color:var(--muted)}.pill{display:inline-block;padding:7px 10px;background:#f5e8f7;border-radius:99px;color:#946b9d;font-size:11px;margin:3px}
+footer{text-align:center;color:#b66c8d;font-size:12px;margin-top:20px}
+/* Tela de entrada */
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate-card{background:#fff;border-radius:24px;padding:34px 30px;box-shadow:var(--shadow);max-width:400px;width:100%;text-align:center}
+.gate-card .flower{margin:0 auto 14px}
+.gate-card form{display:grid;gap:8px;text-align:left;margin-top:20px}
+.gate-card label{font-size:12px;color:var(--muted);font-weight:700}
+.gate-card button.action{width:100%;margin-top:6px;padding:12px}
+.error{color:#b4415f;font-size:13px;min-height:18px;margin:2px 0 0}
+@media(max-width:760px){.app{padding:18px 12px}.layout{grid-template-columns:1fr}.nav{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start}.stats{flex-wrap:wrap}.stat{min-width:90px}.content{padding:17px}.brand{font-size:27px}.grid{grid-template-columns:1fr}.flower.big{display:none}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <div class="flower">♡</div>
+    <div class="eyebrow">SEU PLANNER DIGITAL</div>
+    <div class="brand">my lovely planner ♡</div>
+    <div class="muted">Entre para abrir o seu cantinho.</div>
+    <form id="login-form">
+      <label for="login-email">E-mail</label>
+      <input id="login-email" type="email" autocomplete="username" required placeholder="seu e-mail">
+      <label for="login-password">Senha</label>
+      <input id="login-password" type="password" autocomplete="current-password" required placeholder="sua senha">
+      <button id="login-btn" class="action" type="submit">Entrar</button>
+      <p id="gate-error" class="error" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<div class="app hidden" id="app">
+<header>
+  <div><div class="eyebrow">SEU PLANNER DIGITAL</div><div class="brand">my lovely planner ♡</div><div class="muted">Um lugar para colocar a vida em ordem, com carinho.</div></div>
+  <div class="head-right"><span class="muted" id="sync"></span><button class="soft" id="logout" type="button">Sair</button><div class="flower">♡</div></div>
+</header>
+<section class="hero"><div><div class="eyebrow">BEM-VINDA AO SEU CANTINHO</div><h2>Tudo no seu tempo ✿</h2><p>Pequenos passos também te levam longe.<br>Escolha uma prioridade e comece por ela.</p><div class="stats"><div class="stat"><b id="pending">0</b><span>tarefas pendentes</span></div><div class="stat"><b id="completed">0</b><span>concluídas</span></div><div class="stat"><b id="habitsDone">0/4</b><span>hábitos feitos</span></div></div></div><div class="flower big" style="font-size:62px;color:#d78eac;background:none;width:auto;height:auto">✿</div></section>
+<div class="layout"><aside class="sidebar"><div class="side-title">♡ MENU PRINCIPAL</div><nav class="nav" id="nav"></nav></aside><main class="content" id="content"></main></div>
+<footer>feito com carinho, para uma vida mais leve ♡</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cfg=window.PLANNER_CONFIG||{};
+const SB_URL=String(cfg.SUPABASE_URL||"").trim().replace(/\/rest\/v1\/?$/,"").replace(/\/+$/,"");
+const SB_KEY=String(cfg.SUPABASE_PUBLISHABLE_KEY||"").trim();
+const configured=SB_URL&&SB_KEY&&!SB_URL.startsWith("COLE_AQUI")&&!SB_KEY.startsWith("COLE_AQUI");
+const sb=(configured&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+
+const sections=[["Início","⌂"],["Agenda","▦"],["Tarefas","☑"],["Faculdade","✿"],["Finanças","＄"],["Pessoal","♡"],["Hábitos","✧"],["Compras","♧"],["Projetos","▤"],["Anotações","✎"],["Revisão mensal","☼"]];
+let current="Início";
+let user=null, canSync=false, saveTimer=null;
+
+const DEFAULTS=()=>({
+  tasks:[{name:"Organizar as tarefas da faculdade",done:false},{name:"Conferir compromissos da semana",done:false},{name:"Separar documentos",done:true}],
+  habits:[false,false,false,false],
+  shopping:[{name:"Caderno",done:false},{name:"Canetas coloridas",done:false},{name:"Itens de higiene",done:false}],
+  notes:"", income:2500, expenses:850, fields:{}
+});
+let S=DEFAULTS();
+function norm(o){const d=DEFAULTS();const s=Object.assign(d,o||{});if(!Array.isArray(s.tasks))s.tasks=d.tasks;if(!Array.isArray(s.shopping))s.shopping=d.shopping;if(!Array.isArray(s.habits)||s.habits.length!==4)s.habits=d.habits;if(!s.fields||typeof s.fields!=="object")s.fields={};return s}
+
+// ---------- Salvar (neste aparelho e na nuvem) ----------
+const cacheKey=()=>"mlp_"+(user?user.id:"anon");
+function readCache(){try{const v=localStorage.getItem(cacheKey());return v?JSON.parse(v):null}catch{return null}}
+function setStatus(t){const el=$("sync");if(el)el.textContent=t}
+function save(){
+  try{localStorage.setItem(cacheKey(),JSON.stringify(S))}catch{}
+  if(!sb||!user||!canSync)return;
+  setStatus("Salvando...");
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(pushCloud,700);
+}
+async function pushCloud(){
+  saveTimer=null;
+  if(!sb||!user||!canSync)return;
+  const {error}=await sb.from("planner").upsert({user_id:user.id,data:S,updated_at:new Date().toISOString()});
+  if(error){console.error(error);setStatus("Não foi possível salvar na nuvem")}else setStatus("Salvo ♡");
+}
+async function pullCloud(){
+  canSync=false;
+  const {data,error}=await sb.from("planner").select("data").eq("user_id",user.id).maybeSingle();
+  if(error){console.error(error);S=norm(readCache());setStatus("Sem conexão com a nuvem. Recarregue a página.");return}
+  canSync=true;
+  if(data&&data.data&&Object.keys(data.data).length){S=norm(data.data);setStatus("Salvo ♡")}
+  else{S=norm(readCache());await pushCloud()}
+}
+
+// ---------- Utilidades ----------
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function stats(){$("pending").textContent=S.tasks.filter(x=>!x.done).length;$("completed").textContent=S.tasks.filter(x=>x.done).length;$("habitsDone").textContent=S.habits.filter(Boolean).length+"/4"}
+function nav(){$("nav").innerHTML=sections.map(([n,i])=>`<button class="${n===current?'active':''}" onclick="go('${n}')">${i} &nbsp; ${n}</button>`).join("")}
+function go(n){current=n;nav();render()}
+function card(title,body){return `<section class="card"><h3>${title}</h3>${body}</section>`}
+function taskList(){return S.tasks.length?S.tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span>${esc(t.name)}</span><button class="soft" onclick="removeTask(${i})">×</button></div>`).join(""):'<p class="muted">Sua lista está vazia. Aproveite para respirar! ♡</p>'}
+
+// Campos livres (agenda, faculdade, etc.) também ficam salvos.
+function bindFields(){
+  document.querySelectorAll("#content input:not([id]):not([type=checkbox]), #content textarea:not([id]), #content select:not([id])").forEach((el,i)=>{
+    const key=current+":"+i;
+    if(S.fields[key]!==undefined)el.value=S.fields[key];
+    const onEdit=()=>{S.fields[key]=el.value;save()};
+    el.addEventListener("input",onEdit);
+    el.addEventListener("change",onEdit);
+  });
+}
+
+function render(){let c=$("content"),out="";
+if(current==="Início")out=`<h2>♡ Seu painel</h2><p class="sub">Sua vida organizada em um só lugar.</p>${card("Minha semana",`<div class="week">${["SEG|Aulas","TER|Estudos","QUA|Livre","QUI|Aulas","SEX|Revisão"].map(x=>`<div class="day"><b>${x.split("|")[0]}</b><span>${x.split("|")[1]}</span></div>`).join("")}</div><p class="muted">Edite os compromissos na seção Agenda.</p>`)}${card("Prioridades de hoje",taskList())}<div class="card" style="background:#f5e8f7"><h3>Um lembrete para você</h3><i>Você não precisa dar conta de tudo de uma vez. ♡</i></div><div class="grid">${sections.slice(1).map(([n,i])=>`<div class="tile" onclick="go('${n}')" style="cursor:pointer"><div style="font-size:23px">${i}</div><strong>${n}</strong><small>Organize e acompanhe</small></div>`).join("")}</div>`;
+if(current==="Tarefas")out=`<h2>♡ Minhas tarefas</h2><p class="sub">Tire tudo da cabeça e coloque em prática.</p>${card("Adicionar tarefa",`<div class="row"><input id="newTask" placeholder="Escreva uma tarefa..." onkeydown="if(event.key==='Enter')addTask()"><button class="action" onclick="addTask()">Adicionar</button></div>`)}${card("Minha lista",taskList())}`;
+if(current==="Agenda")out=`<h2>♡ Minha agenda</h2><p class="sub">Sua semana de segunda a sexta, com aulas, horários e compromissos.</p>${["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira"].map((d,i)=>card(d,`<input placeholder="Ex.: 08:00 — Aula de ..."><p class="muted">Adicione seus eventos e horários.</p>`)).join("")}${card("Integração futura","<p>Google Agenda: deixamos para conectar quando você quiser.</p>")}`;
+if(current==="Faculdade")out=`<h2>♡ Meu cantinho acadêmico</h2><p class="sub">Planeje seu quadrimestre e acompanhe sua trajetória.</p>${card("Planejamento do quadrimestre",`<div class="row"><select><option>1º quadrimestre</option><option>2º quadrimestre</option><option>3º quadrimestre</option></select><input placeholder="Ano letivo" value="2026"></div><p class="muted">Cadastre disciplinas, dias, horários, créditos e tipo de matéria.</p>`)}<div class="grid">${["Disciplinas","Grade de aulas","Provas","Trabalhos","Notas e médias","Histórico de matérias"].map(x=>`<div class="tile"><strong>${x}</strong><small>Organize sua vida acadêmica.</small></div>`).join("")}</div>`;
+if(current==="Finanças")out=`<h2>♡ Minhas finanças</h2><p class="sub">Acompanhe entradas, despesas e objetivos.</p>${card("Resumo financeiro",`<div class="grid"><label>Receitas (R$)<input id="income" type="number" value="${esc(S.income)}" oninput="finance()"></label><label>Despesas (R$)<input id="expenses" type="number" value="${esc(S.expenses)}" oninput="finance()"></label></div><h2 id="balance" style="margin-top:15px">Saldo: ${brl(S.income-S.expenses)}</h2>`)}${["Contas fixas e vencimentos","Gastos variáveis","Metas de economia","Histórico financeiro"].map(x=>card(x,"<input placeholder='Adicione uma anotação ou valor'>")).join("")}`;
+if(current==="Hábitos")out=`<h2>♡ Meus hábitos</h2><p class="sub">Pequenos cuidados que fazem diferença. Marque o que já fez hoje!</p>${card("Checklist diário",["Beber água","Ler ou estudar","Fazer uma pausa para mim","Organizar meu espaço"].map((x,i)=>`<div class="task"><input type="checkbox" ${S.habits[i]?'checked':''} onchange="toggleHabit(${i})"><span>${x}</span></div>`).join("")+`<p class="muted" id="habitPct">${S.habits.filter(Boolean).length*25}% dos hábitos concluídos hoje ♡</p>`)}`;
+if(current==="Compras")out=`<h2>♡ Minha lista de compras</h2><p class="sub">Mercado, faculdade, casa e desejos.</p>${card("Adicionar item",`<div class="row"><input id="newShop" placeholder="O que você precisa comprar?" onkeydown="if(event.key==='Enter')addShop()"><button class="action" onclick="addShop()">Adicionar</button></div>`)}${card("Minha lista",S.shopping.map((x,i)=>`<div class="task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleShop(${i})"><span>${esc(x.name)}</span><button class="soft" onclick="removeShop(${i})">×</button></div>`).join(""))}`;
+if(current==="Pessoal")out=`<h2>♡ Minha vida pessoal</h2><p class="sub">Cuide de você também.</p>${["Médicos e consultas","Saúde","Autocuidado","Metas pessoais"].map(x=>card(x,`<input placeholder="Anote seus lembretes de ${x.toLowerCase()}">`)).join("")}`;
+if(current==="Projetos")out=`<h2>♡ Meus projetos</h2><p class="sub">Ideias, planos e objetivos em andamento.</p>${["Projetos pessoais","Ideias para desenvolver","Prazos e etapas","Objetivos de longo prazo"].map(x=>card(x,"<textarea placeholder='Descreva suas ideias e próximos passos'></textarea>")).join("")}`;
+if(current==="Anotações")out=`<h2>♡ Meu bloco de notas</h2><p class="sub">Ideias, lembretes, links e pensamentos.</p>${card("Anote antes que esqueça",`<textarea id="notes" placeholder="Escreva aqui...">${esc(S.notes)}</textarea><button class="action" style="margin-top:10px" onclick="saveNotes()">Salvar anotação</button>`)}`;
+if(current==="Revisão mensal")out=`<h2>♡ Minha revisão mensal</h2><p class="sub">Feche o mês com carinho e planeje o próximo.</p>${["O que conquistei este mês?","O que quero melhorar?","O que ficou pendente?","Quais são minhas prioridades para o próximo mês?"].map(x=>card(x,"<textarea placeholder='Escreva aqui...'></textarea>")).join("")}`;
+c.innerHTML=out;
+bindFields()}
+
+function addTask(){let v=$("newTask").value.trim();if(v){S.tasks.push({name:v,done:false});save();stats();render()}}
+function toggleTask(i){S.tasks[i].done=!S.tasks[i].done;save();stats();render()}
+function removeTask(i){S.tasks.splice(i,1);save();stats();render()}
+function toggleHabit(i){S.habits[i]=!S.habits[i];save();stats();render()}
+function addShop(){let v=$("newShop").value.trim();if(v){S.shopping.push({name:v,done:false});save();render()}}
+function toggleShop(i){S.shopping[i].done=!S.shopping[i].done;save();render()}
+function removeShop(i){S.shopping.splice(i,1);save();render()}
+function saveNotes(){S.notes=$("notes").value;save();alert("Anotação salva ♡")}
+function finance(){S.income=Number($("income").value)||0;S.expenses=Number($("expenses").value)||0;$("balance").textContent="Saldo: "+brl(S.income-S.expenses);save()}
+
+// ---------- Entrada com senha ----------
+async function showApp(){
+  $("gate").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  setStatus("Carregando...");
+  await pullCloud();
+  nav();render();stats();
+}
+function toGate(){
+  user=null;canSync=false;S=DEFAULTS();
+  $("app").classList.add("hidden");
+  $("gate").classList.remove("hidden");
+}
+$("login-form").addEventListener("submit",async(e)=>{
+  e.preventDefault();
+  if(!sb)return;
+  const btn=$("login-btn");
+  btn.disabled=true;
+  $("gate-error").textContent="Entrando...";
+  const {data,error}=await sb.auth.signInWithPassword({email:$("login-email").value.trim(),password:$("login-password").value});
+  btn.disabled=false;
+  if(error){$("gate-error").textContent="E-mail ou senha incorretos.";return}
+  $("gate-error").textContent="";
+  $("login-password").value="";
+  user=data.user;
+  await showApp();
+});
+$("logout").addEventListener("click",async()=>{
+  if(saveTimer){clearTimeout(saveTimer);await pushCloud()}
+  if(sb)await sb.auth.signOut();
+  toGate();
+});
+if(sb)sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_OUT"&&user)toGate()});
+
+(async()=>{
+  if(!sb){$("gate-error").textContent="Antes de entrar, confira os dados do arquivo config.js.";return}
+  const {data}=await sb.auth.getSession();
+  if(data&&data.session){user=data.session.user;await showApp()}
+})();
+</script>
+</body>
+</html>
