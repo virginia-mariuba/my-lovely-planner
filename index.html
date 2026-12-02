@@ -4,32 +4,129 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f4c9da">
+<meta name="theme-color" content="#f7c9dc">
 <title>My Lovely Planner ♡</title>
 <style>
-:root{--pink:#f4c9da;--rose:#a45175;--ink:#75465b;--muted:#a76d86;--bg:#fff3f8;--white:#fff;--lilac:#f0e4f7;--peach:#fff0d9;--green:#e5f0e9;--shadow:0 8px 28px #b76c8d12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:ui-rounded,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+:root{
+  --bg:#fff5f9;--card:#fff;--soft:#fff9fb;--line:#f4dde8;
+  --ink:#6b3f55;--muted:#9c6b84;--rose:#a45175;--accent:#d9779f;--accent-d:#c4608a;
+  --pink:#fce4ee;--lilac:#f0e4f7;--peach:#fff0d9;--green:#e5f0e9;--danger:#b4415f;
+  --shadow:0 10px 30px #b76c8d14;
+  --c-medico:#b08be0;--c-compromisso:#f08fb4;--c-prova:#f0a44b;--c-trabalho:#6bbf94;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#ffeef5 0,var(--bg) 420px) no-repeat,var(--bg);font-family:ui-rounded,"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);line-height:1.45}
 .hidden{display:none!important}
-.app{max-width:1180px;margin:auto;padding:28px 22px 60px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}.brand{font-family:Georgia,serif;font-size:34px;color:#9b4f72;margin:5px 0}.flower{width:54px;height:54px;border-radius:50%;background:#f9d7e5;display:grid;place-items:center;font-size:27px}
+button{font-family:inherit}
+.app{max-width:1180px;margin:auto;padding:26px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}
+.brand{font-family:Georgia,serif;font-size:34px;color:#9b4f72;margin:4px 0}
+.flower{width:52px;height:52px;border-radius:50%;background:#f9d7e5;display:grid;place-items:center;font-size:26px;flex:none}
 .head-right{display:flex;align-items:center;gap:12px}
-.hero{background:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:20px}.hero h2{font-family:Georgia,serif;font-size:26px;margin:5px 0 8px}.hero p{color:var(--muted);margin:0;line-height:1.5}.stats{display:flex;gap:10px;margin-top:18px}.stat{background:#fce4ee;border-radius:14px;padding:12px 16px;min-width:110px}.stat:nth-child(2){background:var(--lilac)}.stat:nth-child(3){background:var(--peach)}.stat b{display:block;font-size:23px;color:var(--rose)}.stat span{font-size:11px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:230px 1fr;gap:20px}.sidebar,.content{background:#fff;border-radius:22px;padding:17px;box-shadow:var(--shadow)}.side-title{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:bold;margin:5px 8px 12px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:#89536d;font-size:14px;cursor:pointer}.nav button:hover,.nav button.active{background:#f4d4e2;color:#914d6d;font-weight:700}.content{min-height:520px;padding:24px}.content h2{font: bold 26px Georgia,serif;color:#984f71;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
-.card{background:#fff9fb;border:1px solid #f7e5ed;border-radius:17px;padding:17px;margin:12px 0}.card h3{font-size:15px;margin:0 0 12px;color:#91536f}.week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.day{background:#fceaf1;border-radius:12px;padding:13px 8px;text-align:center}.day b{display:block;color:#a65b7b;font-size:12px}.day span{display:block;font-size:12px;color:#98637b;margin-top:7px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border-radius:15px;padding:17px;background:#fce4ee}.tile:nth-child(4n+2){background:var(--lilac)}.tile:nth-child(4n+3){background:var(--peach)}.tile:nth-child(4n){background:var(--green)}.tile strong{display:block;margin:7px 0 4px}.tile small{color:#916b7d}
-input,textarea,select{font:inherit;border:1px solid #efd5e0;border-radius:10px;padding:10px;background:white;color:var(--ink);width:100%;outline-color:#d78eac}textarea{resize:vertical;min-height:100px}
-button.action{border:0;border-radius:10px;background:#d78eac;color:white;font-weight:700;padding:10px 15px;cursor:pointer}button.action:disabled{opacity:.6;cursor:default}button.soft{border:1px solid #efd5e0;border-radius:10px;background:white;color:var(--rose);padding:9px 12px;cursor:pointer}
-.row{display:flex;gap:9px;align-items:center}.row input{flex:1}.task{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f4e4eb}.task:last-child{border:0}.task input{width:auto}.task.done span{text-decoration:line-through;color:#b99aaa}.task span{flex:1;font-size:14px}.muted{font-size:12px;color:var(--muted)}.pill{display:inline-block;padding:7px 10px;background:#f5e8f7;border-radius:99px;color:#946b9d;font-size:11px;margin:3px}
+.hero{background:linear-gradient(135deg,#fff 0,#fff7fb 100%);border:1px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}
+.hero h2{font-family:Georgia,serif;font-size:26px;margin:4px 0 6px}
+.hero p{color:var(--muted);margin:0}
+.stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.stat{background:var(--pink);border-radius:14px;padding:11px 16px;min-width:108px}
+.stat:nth-child(2){background:var(--lilac)}.stat:nth-child(3){background:var(--peach)}
+.stat b{display:block;font-size:22px;color:var(--rose)}.stat span{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+.sidebar,.content{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.sidebar{position:sticky;top:14px}
+.side-title{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:bold;margin:4px 8px 10px}
+.nav{display:grid;gap:4px}
+.nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:12px;color:#89536d;font-size:14px;cursor:pointer}
+.nav button:hover{background:#fbe9f1}
+.nav button.active{background:#f6d3e2;color:#914d6d;font-weight:700}
+.content{min-height:520px;padding:24px}
+.content h2{font:bold 26px Georgia,serif;color:#984f71;margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card h3{font-size:15px;margin:0 0 12px;color:#91536f;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card.note{background:#f7ecf9}
+input,textarea,select{font:inherit;border:1px solid #efd5e0;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);width:100%;outline-color:#d78eac;min-width:0}
+input[type=checkbox]{width:auto;accent-color:var(--accent)}
+textarea{resize:vertical;min-height:70px}
+label{font-size:12px;color:var(--muted);font-weight:700;display:grid;gap:4px}
+button.action{border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;padding:10px 16px;cursor:pointer}
+button.action:hover{background:var(--accent-d)}button.action:disabled{opacity:.6;cursor:default}
+button.soft{border:1px solid #efd5e0;border-radius:10px;background:#fff;color:var(--rose);padding:7px 11px;cursor:pointer;font-size:13px}
+button.soft:hover{background:#fdf0f6}
+.row{display:flex;gap:9px;align-items:center}.row.wrap{flex-wrap:wrap}.row input{flex:1;min-width:120px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+.span2{grid-column:span 2}
+.stack{display:grid;gap:10px}
+.task{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f6e6ee}
+.task:last-child{border:0}
+.task.done .t{text-decoration:line-through;color:#b99aaa}
+.task .t{flex:1;font-size:14px;min-width:0;overflow-wrap:anywhere}
+.task small{display:block;color:var(--muted);font-size:12px}
+.muted{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:3px 9px;background:#f5e8f7;border-radius:99px;color:#946b9d;font-size:11px;margin-right:4px;font-weight:700}
+.pill.prova{background:#fff0d9;color:#b3771f}.pill.trabalho{background:#e2f2ea;color:#3f8a64}.pill.medico{background:#efe6fa;color:#7b56b0}.pill.compromisso{background:#fde4ee;color:#b24c78}
+.tag{font-style:normal;font-size:10px;background:#f5e8f7;color:#946b9d;border-radius:99px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.tag.late{background:#fde2e8;color:var(--danger)}.tag.soon{background:#fff0d9;color:#b3771f}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--rose);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:13px}
+.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.month-nav b{font-family:Georgia,serif;font-size:20px;color:#984f71}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.tile{border-radius:15px;padding:14px 16px;background:var(--pink)}
+.tile:nth-child(2){background:var(--lilac)}.tile:nth-child(3){background:var(--green)}
+.tile span{font-size:12px;color:var(--muted)}.tile b{display:block;font-size:20px;color:var(--rose);margin-top:3px}
+.tile.neg b{color:var(--danger)}
+.amount{font-size:14px;white-space:nowrap}.amount.item{color:var(--danger)}.amount.income{color:#3f8a64}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid #f6e6ee}
+th{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.cur td{background:#fdeaf2;font-weight:700}
+tr.click{cursor:pointer}tr.click:hover td{background:#fff1f7}
+.neg{color:var(--danger)}.pos{color:#3f8a64}
+/* calendário */
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;text-align:center;font-size:11px;color:var(--muted);font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{border:1px solid var(--line);background:#fff;border-radius:12px;min-height:58px;padding:6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;color:var(--ink);cursor:pointer;font-size:13px;text-align:left}
+.cal-cell.empty{border:0;background:transparent;cursor:default}
+.cal-cell:hover:not(.empty){background:#fff1f7}
+.cal-cell.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.cal-cell.sel{background:#fbdce9}
+.dots{display:flex;gap:3px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.medico{background:var(--c-medico)}.dot.compromisso{background:var(--c-compromisso)}.dot.prova{background:var(--c-prova)}.dot.trabalho{background:var(--c-trabalho)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+/* grade de aulas */
+.week6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.day{background:#fceaf1;border-radius:12px;padding:10px 8px;min-height:90px}
+.day b{display:block;color:#a65b7b;font-size:12px;margin-bottom:6px}
+.slot{background:#fff;border-radius:8px;padding:6px 7px;font-size:12px;margin-bottom:5px;border-left:3px solid var(--accent)}
+.slot small{display:block;color:var(--muted)}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 11px;font-size:13px;color:var(--ink);font-weight:400}
+.avg{font-size:13px;background:#f5e8f7;color:#7b56b0;border-radius:99px;padding:3px 10px;font-weight:700;white-space:nowrap}
+.hab-dot{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;text-align:center;font-size:11px;background:#f6e6ee;color:#c9a4b6}
+.hab-dot.on{background:var(--accent);color:#fff}
 footer{text-align:center;color:#b66c8d;font-size:12px;margin-top:20px}
-/* Tela de entrada */
 .gate{min-height:100vh;display:grid;place-items:center;padding:20px}
-.gate-card{background:#fff;border-radius:24px;padding:34px 30px;box-shadow:var(--shadow);max-width:400px;width:100%;text-align:center}
+.gate-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 30px;box-shadow:var(--shadow);max-width:400px;width:100%;text-align:center}
 .gate-card .flower{margin:0 auto 14px}
 .gate-card form{display:grid;gap:8px;text-align:left;margin-top:20px}
-.gate-card label{font-size:12px;color:var(--muted);font-weight:700}
 .gate-card button.action{width:100%;margin-top:6px;padding:12px}
-.error{color:#b4415f;font-size:13px;min-height:18px;margin:2px 0 0}
-@media(max-width:760px){.app{padding:18px 12px}.layout{grid-template-columns:1fr}.nav{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start}.stats{flex-wrap:wrap}.stat{min-width:90px}.content{padding:17px}.brand{font-size:27px}.grid{grid-template-columns:1fr}.flower.big{display:none}}
+.error{color:var(--danger);font-size:13px;min-height:18px;margin:2px 0 0}
+@media(max-width:820px){
+  .app{padding:16px 12px 50px}.layout{grid-template-columns:1fr}
+  .sidebar{position:static;padding:10px}.side-title{display:none}
+  .nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}.nav button{white-space:nowrap;background:#fff3f8}
+  .hero{align-items:flex-start}.flower.big{display:none}
+  .content{padding:16px}.brand{font-size:26px}
+  .tiles{grid-template-columns:1fr}
+  .week6{grid-template-columns:repeat(2,1fr)}
+  .cal-cell{min-height:46px;padding:4px;font-size:12px}
+  .span2{grid-column:span 1}
+}
 </style>
 </head>
 <body>
@@ -56,7 +153,7 @@ footer{text-align:center;color:#b66c8d;font-size:12px;margin-top:20px}
   <div><div class="eyebrow">SEU PLANNER DIGITAL</div><div class="brand">my lovely planner ♡</div><div class="muted">Um lugar para colocar a vida em ordem, com carinho.</div></div>
   <div class="head-right"><span class="muted" id="sync"></span><button class="soft" id="logout" type="button">Sair</button><div class="flower">♡</div></div>
 </header>
-<section class="hero"><div><div class="eyebrow">BEM-VINDA AO SEU CANTINHO</div><h2>Tudo no seu tempo ✿</h2><p>Pequenos passos também te levam longe.<br>Escolha uma prioridade e comece por ela.</p><div class="stats"><div class="stat"><b id="pending">0</b><span>tarefas pendentes</span></div><div class="stat"><b id="completed">0</b><span>concluídas</span></div><div class="stat"><b id="habitsDone">0/4</b><span>hábitos feitos</span></div></div></div><div class="flower big" style="font-size:62px;color:#d78eac;background:none;width:auto;height:auto">✿</div></section>
+<section class="hero"><div><div class="eyebrow">BEM-VINDA AO SEU CANTINHO</div><h2>Tudo no seu tempo ✿</h2><p>Pequenos passos também te levam longe.<br>Escolha uma prioridade e comece por ela.</p><div class="stats"><div class="stat"><b id="pending">0</b><span>tarefas pendentes</span></div><div class="stat"><b id="completed">0</b><span>concluídas</span></div><div class="stat"><b id="habitsDone">0/0</b><span>hábitos de hoje</span></div></div></div><div class="flower big" style="font-size:62px;color:#d78eac;background:none;width:auto;height:auto">✿</div></section>
 <div class="layout"><aside class="sidebar"><div class="side-title">♡ MENU PRINCIPAL</div><nav class="nav" id="nav"></nav></aside><main class="content" id="content"></main></div>
 <footer>feito com carinho, para uma vida mais leve ♡</footer>
 </div>
@@ -71,21 +168,62 @@ const SB_KEY=String(cfg.SUPABASE_PUBLISHABLE_KEY||"").trim();
 const configured=SB_URL&&SB_KEY&&!SB_URL.startsWith("COLE_AQUI")&&!SB_KEY.startsWith("COLE_AQUI");
 const sb=(configured&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
 
-const sections=[["Início","⌂"],["Agenda","▦"],["Tarefas","☑"],["Faculdade","✿"],["Finanças","＄"],["Pessoal","♡"],["Hábitos","✧"],["Compras","♧"],["Projetos","▤"],["Anotações","✎"],["Revisão mensal","☼"]];
+const sections=[["Início","🏠"],["Agenda","🗓️"],["Tarefas","✅"],["Faculdade","🎓"],["Finanças","💰"],["Compromissos","💅"],["Hábitos","🌱"],["Compras","🛍️"]];
 let current="Início";
 let user=null, canSync=false, saveTimer=null;
 
-const DEFAULTS=()=>({
+// ---------- Datas ----------
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const todayStr=()=>ymd(new Date());
+const monthKey=(y,m)=>`${y}-${pad(m+1)}`;
+const fmtDate=s=>s?s.split("-").reverse().join("/"):"";
+const MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+const DAYN=["Seg","Ter","Qua","Qui","Sex","Sáb"];
+const KIND_LABEL={medico:"Consulta",compromisso:"Compromisso",prova:"Prova",trabalho:"Trabalho"};
+const daysLeft=ds=>Math.round((new Date(ds+"T00:00:00")-new Date(todayStr()+"T00:00:00"))/864e5);
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=v=>Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2});
+
+// ---------- Estado ----------
+const now0=new Date();
+let ui={
+  calY:now0.getFullYear(),calM:now0.getMonth(),calSel:todayStr(),
+  finY:now0.getFullYear(),finM:now0.getMonth(),
+  facTab:"disc",editCourse:null,compTab:"medico"
+};
+const DEFAULTS=()=>{const n=new Date();return{
   tasks:[{name:"Organizar as tarefas da faculdade",done:false},{name:"Conferir compromissos da semana",done:false},{name:"Separar documentos",done:true}],
-  habits:[false,false,false,false],
+  habits:[{id:"h1",name:"Beber água"},{id:"h2",name:"Ler ou estudar"},{id:"h3",name:"Fazer uma pausa para mim"},{id:"h4",name:"Organizar meu espaço"}],
+  checks:{},
   shopping:[{name:"Caderno",done:false},{name:"Canetas coloridas",done:false},{name:"Itens de higiene",done:false}],
-  notes:"", income:2500, expenses:850, fields:{}
-});
+  agenda:{},
+  appts:[],
+  fac:{sel:{q:Math.floor(n.getMonth()/4)+1,y:n.getFullYear()},courses:[],evals:[]},
+  finance:{income:[],topics:[{id:"t1",name:"Contas fixas",fixed:true},{id:"t2",name:"Gastos variáveis",fixed:false},{id:"t3",name:"Metas de economia",fixed:false}],items:[]}
+}};
 let S=DEFAULTS();
-function norm(o){const d=DEFAULTS();const s=Object.assign(d,o||{});if(!Array.isArray(s.tasks))s.tasks=d.tasks;if(!Array.isArray(s.shopping))s.shopping=d.shopping;if(!Array.isArray(s.habits)||s.habits.length!==4)s.habits=d.habits;if(!s.fields||typeof s.fields!=="object")s.fields={};return s}
+function norm(o){
+  const d=DEFAULTS(), s=Object.assign({},d,o||{});
+  const arr=(v,f)=>Array.isArray(v)?v:f;
+  s.tasks=arr(s.tasks,d.tasks); s.shopping=arr(s.shopping,d.shopping);
+  s.habits=(Array.isArray(s.habits)&&s.habits.every(h=>h&&typeof h==="object"))?s.habits:d.habits;
+  s.checks=(s.checks&&typeof s.checks==="object")?s.checks:{};
+  s.agenda=(s.agenda&&typeof s.agenda==="object")?s.agenda:{};
+  s.appts=arr(s.appts,[]);
+  s.fac=Object.assign({},d.fac,s.fac||{});
+  s.fac.sel=Object.assign({},d.fac.sel,s.fac.sel||{});
+  s.fac.courses=arr(s.fac.courses,[]); s.fac.evals=arr(s.fac.evals,[]);
+  s.finance=Object.assign({},d.finance,s.finance||{});
+  s.finance.income=arr(s.finance.income,[]); s.finance.items=arr(s.finance.items,[]); s.finance.topics=arr(s.finance.topics,d.finance.topics);
+  return s;
+}
 
 // ---------- Salvar (neste aparelho e na nuvem) ----------
-const cacheKey=()=>"mlp_"+(user?user.id:"anon");
+const cacheKey=()=>"mlp2_"+(user?user.id:"anon");
 function readCache(){try{const v=localStorage.getItem(cacheKey());return v?JSON.parse(v):null}catch{return null}}
 function setStatus(t){const el=$("sync");if(el)el.textContent=t}
 function save(){
@@ -110,50 +248,295 @@ async function pullCloud(){
   else{S=norm(readCache());await pushCloud()}
 }
 
-// ---------- Utilidades ----------
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brl=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function stats(){$("pending").textContent=S.tasks.filter(x=>!x.done).length;$("completed").textContent=S.tasks.filter(x=>x.done).length;$("habitsDone").textContent=S.habits.filter(Boolean).length+"/4"}
-function nav(){$("nav").innerHTML=sections.map(([n,i])=>`<button class="${n===current?'active':''}" onclick="go('${n}')">${i} &nbsp; ${n}</button>`).join("")}
+// ---------- Base ----------
+function stats(){
+  $("pending").textContent=S.tasks.filter(x=>!x.done).length;
+  $("completed").textContent=S.tasks.filter(x=>x.done).length;
+  const ids=S.checks[todayStr()]||[];
+  $("habitsDone").textContent=S.habits.filter(h=>ids.includes(h.id)).length+"/"+S.habits.length;
+}
+function nav(){$("nav").innerHTML=sections.map(([n,i])=>`<button class="${n===current?'active':''}" onclick="go('${n}')">${i} &nbsp;${n}</button>`).join("")}
 function go(n){current=n;nav();render()}
-function card(title,body){return `<section class="card"><h3>${title}</h3>${body}</section>`}
-function taskList(){return S.tasks.length?S.tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span>${esc(t.name)}</span><button class="soft" onclick="removeTask(${i})">×</button></div>`).join(""):'<p class="muted">Sua lista está vazia. Aproveite para respirar! ♡</p>'}
+function card(title,body,extra=""){return `<section class="card"><h3><span>${title}</span>${extra}</h3>${body}</section>`}
+const fd=e=>{e.preventDefault();return new FormData(e.target)};
 
-// Campos livres (agenda, faculdade, etc.) também ficam salvos.
-function bindFields(){
-  document.querySelectorAll("#content input:not([id]):not([type=checkbox]), #content textarea:not([id]), #content select:not([id])").forEach((el,i)=>{
-    const key=current+":"+i;
-    if(S.fields[key]!==undefined)el.value=S.fields[key];
-    const onEdit=()=>{S.fields[key]=el.value;save()};
-    el.addEventListener("input",onEdit);
-    el.addEventListener("change",onEdit);
-  });
+// ---------- Eventos (calendário) ----------
+function allEvents(){
+  const ev=S.appts.map(a=>({kind:a.kind,title:a.title,date:a.date,time:a.time||"",done:!!a.done,note:a.note||""}));
+  S.fac.evals.forEach(e=>{const c=S.fac.courses.find(x=>x.id===e.courseId);ev.push({kind:e.kind,title:(c?c.name+": ":"")+e.title,date:e.date,time:"",done:!!e.done,note:""})});
+  return ev;
+}
+const evKey=e=>e.date+" "+(e.time||"99:99");
+const eventsOn=ds=>allEvents().filter(e=>e.date===ds).sort((a,b)=>evKey(a).localeCompare(evKey(b)));
+function eventLine(e){return `<div class="task ${e.done?'done':''}"><span class="t"><span class="pill ${e.kind}">${KIND_LABEL[e.kind]}</span>${esc(e.title)}<small>${e.time?esc(e.time)+" · ":""}${fmtDate(e.date)}${e.note?" · "+esc(e.note):""}</small></span></div>`}
+
+// ---------- Início ----------
+function calendarHtml(){
+  const y=ui.calY,m=ui.calM,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),t=todayStr();
+  const evs=allEvents().filter(e=>!e.done);
+  let cells="";
+  for(let i=0;i<first;i++)cells+=`<div class="cal-cell empty"></div>`;
+  for(let d=1;d<=n;d++){
+    const ds=`${y}-${pad(m+1)}-${pad(d)}`;
+    const kinds=[...new Set(evs.filter(e=>e.date===ds).map(e=>e.kind))];
+    cells+=`<button type="button" class="cal-cell${ds===t?' today':''}${ds===ui.calSel?' sel':''}" onclick="selDay('${ds}')"><span>${d}</span><i class="dots">${kinds.map(k=>`<b class="dot ${k}"></b>`).join("")}</i></button>`;
+  }
+  const sel=ui.calSel?eventsOn(ui.calSel):[];
+  const panel=ui.calSel?`<div style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:14px;color:#91536f">${fmtDate(ui.calSel)}${ui.calSel===t?" (hoje)":""}</h3>${sel.length?sel.map(eventLine).join(""):'<p class="muted">Nada marcado para este dia ♡</p>'}
+    <form class="row wrap" style="margin-top:10px" onsubmit="return addApptDay(event)">
+      <input name="title" required maxlength="80" placeholder="Novo compromisso neste dia...">
+      <select name="kind" style="width:auto"><option value="compromisso">Compromisso</option><option value="medico">Médico</option></select>
+      <input name="time" type="time" style="width:auto;flex:none">
+      <button class="action" type="submit">Adicionar</button>
+    </form></div>`:"";
+  return card("Calendário",`
+    <div class="month-nav"><button class="soft" onclick="calMove(-1)">‹</button><b>${MN[m]} ${y}</b><button class="soft" onclick="calMove(1)">›</button></div>
+    <div class="cal-head">${DOW.map(d=>`<span>${d}</span>`).join("")}</div>
+    <div class="cal">${cells}</div>
+    <div class="legend"><span><b class="dot medico"></b>Médico</span><span><b class="dot compromisso"></b>Compromisso</span><span><b class="dot prova"></b>Prova</span><span><b class="dot trabalho"></b>Trabalho</span></div>
+    ${panel}`,
+    `<button class="soft" onclick="calToday()">Hoje</button>`);
+}
+function calMove(d){let m=ui.calM+d,y=ui.calY;if(m<0){m=11;y--}if(m>11){m=0;y++}ui.calM=m;ui.calY=y;render()}
+function calToday(){const n=new Date();ui.calY=n.getFullYear();ui.calM=n.getMonth();ui.calSel=todayStr();render()}
+function selDay(ds){ui.calSel=ds;render()}
+function addApptDay(e){const f=fd(e);S.appts.push({id:uid(),kind:f.get("kind"),title:String(f.get("title")).trim(),date:ui.calSel,time:f.get("time")||"",note:"",done:false});save();render();return false}
+function upcomingHtml(){
+  const t=todayStr();
+  const l=allEvents().filter(e=>!e.done&&e.date>=t).sort((a,b)=>evKey(a).localeCompare(evKey(b))).slice(0,6);
+  return l.length?l.map(eventLine).join(""):'<p class="muted">Nenhum compromisso por vir. Aproveite! ♡</p>';
+}
+function renderHome(){
+  return `<h2>♡ Seu painel</h2><p class="sub">Sua vida organizada em um só lugar.</p>
+  ${calendarHtml()}
+  ${card("Próximos compromissos",upcomingHtml())}
+  ${card("Prioridades de hoje",taskList())}
+  <div class="card note"><h3>Um lembrete para você</h3><i>Você não precisa dar conta de tudo de uma vez. ♡</i></div>`;
 }
 
-function render(){let c=$("content"),out="";
-if(current==="Início")out=`<h2>♡ Seu painel</h2><p class="sub">Sua vida organizada em um só lugar.</p>${card("Minha semana",`<div class="week">${["SEG|Aulas","TER|Estudos","QUA|Livre","QUI|Aulas","SEX|Revisão"].map(x=>`<div class="day"><b>${x.split("|")[0]}</b><span>${x.split("|")[1]}</span></div>`).join("")}</div><p class="muted">Edite os compromissos na seção Agenda.</p>`)}${card("Prioridades de hoje",taskList())}<div class="card" style="background:#f5e8f7"><h3>Um lembrete para você</h3><i>Você não precisa dar conta de tudo de uma vez. ♡</i></div><div class="grid">${sections.slice(1).map(([n,i])=>`<div class="tile" onclick="go('${n}')" style="cursor:pointer"><div style="font-size:23px">${i}</div><strong>${n}</strong><small>Organize e acompanhe</small></div>`).join("")}</div>`;
-if(current==="Tarefas")out=`<h2>♡ Minhas tarefas</h2><p class="sub">Tire tudo da cabeça e coloque em prática.</p>${card("Adicionar tarefa",`<div class="row"><input id="newTask" placeholder="Escreva uma tarefa..." onkeydown="if(event.key==='Enter')addTask()"><button class="action" onclick="addTask()">Adicionar</button></div>`)}${card("Minha lista",taskList())}`;
-if(current==="Agenda")out=`<h2>♡ Minha agenda</h2><p class="sub">Sua semana de segunda a sexta, com aulas, horários e compromissos.</p>${["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira"].map((d,i)=>card(d,`<input placeholder="Ex.: 08:00 — Aula de ..."><p class="muted">Adicione seus eventos e horários.</p>`)).join("")}${card("Integração futura","<p>Google Agenda: deixamos para conectar quando você quiser.</p>")}`;
-if(current==="Faculdade")out=`<h2>♡ Meu cantinho acadêmico</h2><p class="sub">Planeje seu quadrimestre e acompanhe sua trajetória.</p>${card("Planejamento do quadrimestre",`<div class="row"><select><option>1º quadrimestre</option><option>2º quadrimestre</option><option>3º quadrimestre</option></select><input placeholder="Ano letivo" value="2026"></div><p class="muted">Cadastre disciplinas, dias, horários, créditos e tipo de matéria.</p>`)}<div class="grid">${["Disciplinas","Grade de aulas","Provas","Trabalhos","Notas e médias","Histórico de matérias"].map(x=>`<div class="tile"><strong>${x}</strong><small>Organize sua vida acadêmica.</small></div>`).join("")}</div>`;
-if(current==="Finanças")out=`<h2>♡ Minhas finanças</h2><p class="sub">Acompanhe entradas, despesas e objetivos.</p>${card("Resumo financeiro",`<div class="grid"><label>Receitas (R$)<input id="income" type="number" value="${esc(S.income)}" oninput="finance()"></label><label>Despesas (R$)<input id="expenses" type="number" value="${esc(S.expenses)}" oninput="finance()"></label></div><h2 id="balance" style="margin-top:15px">Saldo: ${brl(S.income-S.expenses)}</h2>`)}${["Contas fixas e vencimentos","Gastos variáveis","Metas de economia","Histórico financeiro"].map(x=>card(x,"<input placeholder='Adicione uma anotação ou valor'>")).join("")}`;
-if(current==="Hábitos")out=`<h2>♡ Meus hábitos</h2><p class="sub">Pequenos cuidados que fazem diferença. Marque o que já fez hoje!</p>${card("Checklist diário",["Beber água","Ler ou estudar","Fazer uma pausa para mim","Organizar meu espaço"].map((x,i)=>`<div class="task"><input type="checkbox" ${S.habits[i]?'checked':''} onchange="toggleHabit(${i})"><span>${x}</span></div>`).join("")+`<p class="muted" id="habitPct">${S.habits.filter(Boolean).length*25}% dos hábitos concluídos hoje ♡</p>`)}`;
-if(current==="Compras")out=`<h2>♡ Minha lista de compras</h2><p class="sub">Mercado, faculdade, casa e desejos.</p>${card("Adicionar item",`<div class="row"><input id="newShop" placeholder="O que você precisa comprar?" onkeydown="if(event.key==='Enter')addShop()"><button class="action" onclick="addShop()">Adicionar</button></div>`)}${card("Minha lista",S.shopping.map((x,i)=>`<div class="task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleShop(${i})"><span>${esc(x.name)}</span><button class="soft" onclick="removeShop(${i})">×</button></div>`).join(""))}`;
-if(current==="Pessoal")out=`<h2>♡ Minha vida pessoal</h2><p class="sub">Cuide de você também.</p>${["Médicos e consultas","Saúde","Autocuidado","Metas pessoais"].map(x=>card(x,`<input placeholder="Anote seus lembretes de ${x.toLowerCase()}">`)).join("")}`;
-if(current==="Projetos")out=`<h2>♡ Meus projetos</h2><p class="sub">Ideias, planos e objetivos em andamento.</p>${["Projetos pessoais","Ideias para desenvolver","Prazos e etapas","Objetivos de longo prazo"].map(x=>card(x,"<textarea placeholder='Descreva suas ideias e próximos passos'></textarea>")).join("")}`;
-if(current==="Anotações")out=`<h2>♡ Meu bloco de notas</h2><p class="sub">Ideias, lembretes, links e pensamentos.</p>${card("Anote antes que esqueça",`<textarea id="notes" placeholder="Escreva aqui...">${esc(S.notes)}</textarea><button class="action" style="margin-top:10px" onclick="saveNotes()">Salvar anotação</button>`)}`;
-if(current==="Revisão mensal")out=`<h2>♡ Minha revisão mensal</h2><p class="sub">Feche o mês com carinho e planeje o próximo.</p>${["O que conquistei este mês?","O que quero melhorar?","O que ficou pendente?","Quais são minhas prioridades para o próximo mês?"].map(x=>card(x,"<textarea placeholder='Escreva aqui...'></textarea>")).join("")}`;
-c.innerHTML=out;
-bindFields()}
-
-function addTask(){let v=$("newTask").value.trim();if(v){S.tasks.push({name:v,done:false});save();stats();render()}}
+// ---------- Tarefas ----------
+function taskList(){return S.tasks.length?S.tasks.map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span class="t">${esc(t.name)}</span><button class="soft" onclick="removeTask(${i})">×</button></div>`).join(""):'<p class="muted">Sua lista está vazia. Aproveite para respirar! ♡</p>'}
+function renderTasks(){return `<h2>♡ Minhas tarefas</h2><p class="sub">Tire tudo da cabeça e coloque em prática.</p>${card("Adicionar tarefa",`<form class="row" onsubmit="return addTask(event)"><input name="title" required placeholder="Escreva uma tarefa..."><button class="action" type="submit">Adicionar</button></form>`)}${card("Minha lista",taskList())}`}
+function addTask(e){const v=String(fd(e).get("title")).trim();if(v){S.tasks.push({name:v,done:false});save();stats();render()}return false}
 function toggleTask(i){S.tasks[i].done=!S.tasks[i].done;save();stats();render()}
 function removeTask(i){S.tasks.splice(i,1);save();stats();render()}
-function toggleHabit(i){S.habits[i]=!S.habits[i];save();stats();render()}
-function addShop(){let v=$("newShop").value.trim();if(v){S.shopping.push({name:v,done:false});save();render()}}
+
+// ---------- Agenda semanal ----------
+function renderAgenda(){
+  const days=[["seg","Segunda-feira"],["ter","Terça-feira"],["qua","Quarta-feira"],["qui","Quinta-feira"],["sex","Sexta-feira"]];
+  return `<h2>♡ Minha agenda</h2><p class="sub">Sua rotina de segunda a sexta. Datas específicas ficam no calendário do início.</p>${days.map(([k,n])=>card(n,`<textarea rows="2" placeholder="Ex.: 08:00 — Aula de ..." oninput="setAgenda('${k}',this.value)">${esc(S.agenda[k]||"")}</textarea>`)).join("")}`;
+}
+function setAgenda(k,v){S.agenda[k]=v;save()}
+
+// ---------- Faculdade ----------
+const termOf=()=>S.fac.sel;
+const termCourses=()=>S.fac.courses.filter(c=>c.q===termOf().q&&c.y===termOf().y);
+function avg(c){const g=(c.grades||[]).filter(x=>isFinite(x.value));const w=g.reduce((a,x)=>a+(x.weight||1),0);return w?g.reduce((a,x)=>a+x.value*(x.weight||1),0)/w:null}
+function courseDays(c){return (c.days||[]).map(d=>DAYN[d-1]).join(", ")}
+function renderFac(){
+  const t=termOf();
+  const tabs=[["disc","Disciplinas"],["grade","Grade de aulas"],["aval","Provas e trabalhos"],["notas","Notas e médias"],["hist","Histórico"]];
+  const head=`<h2>♡ Meu cantinho acadêmico</h2><p class="sub">Planeje seu quadrimestre e acompanhe sua trajetória.</p>
+  ${card("Período",`<div class="row wrap"><select style="width:auto" onchange="setTerm('q',this.value)">${[1,2,3].map(q=>`<option value="${q}" ${q===t.q?'selected':''}>${q}º quadrimestre</option>`).join("")}</select><input style="width:110px;flex:none" type="number" min="2000" max="2100" value="${esc(t.y)}" onchange="setTerm('y',this.value)" aria-label="Ano letivo"></div>`)}
+  <div class="tabs">${tabs.map(([k,n])=>`<button class="${ui.facTab===k?'active':''}" onclick="facTab('${k}')">${n}</button>`).join("")}</div>`;
+  let body="";
+  if(ui.facTab==="disc")body=facDisc();
+  if(ui.facTab==="grade")body=facGrade();
+  if(ui.facTab==="aval")body=facAval();
+  if(ui.facTab==="notas")body=facNotas();
+  if(ui.facTab==="hist")body=facHist();
+  return head+body;
+}
+function setTerm(k,v){S.fac.sel[k]=Number(v)||S.fac.sel[k];ui.editCourse=null;save();render()}
+function facTab(k){ui.facTab=k;render()}
+function courseForm(){
+  const c=ui.editCourse?S.fac.courses.find(x=>x.id===ui.editCourse):null;
+  const v=c||{name:"",credits:"",kind:"Obrigatória",days:[],start:"",end:""};
+  return `<form class="stack" onsubmit="return saveCourse(event)">
+    <div class="form-grid">
+      <label class="span2">Nome da disciplina<input name="name" required maxlength="80" value="${esc(v.name)}" placeholder="Ex.: Cálculo I"></label>
+      <label>Créditos<input name="credits" type="number" min="0" step="1" value="${esc(v.credits)}" placeholder="4"></label>
+      <label>Tipo<select name="kind">${["Obrigatória","Optativa","Livre"].map(k=>`<option ${k===v.kind?'selected':''}>${k}</option>`).join("")}</select></label>
+      <label>Início<input name="start" type="time" value="${esc(v.start)}"></label>
+      <label>Fim<input name="end" type="time" value="${esc(v.end)}"></label>
+    </div>
+    <div class="days">${DAYN.map((n,i)=>`<label class="chip"><input type="checkbox" name="days" value="${i+1}" ${(v.days||[]).includes(i+1)?'checked':''}> ${n}</label>`).join("")}</div>
+    <div class="row"><button class="action" type="submit">${c?"Salvar alterações":"Adicionar disciplina"}</button>${c?'<button class="soft" type="button" onclick="cancelCourse()">Cancelar</button>':""}</div>
+  </form>`;
+}
+function facDisc(){
+  const list=termCourses();
+  return card(ui.editCourse?"Editar disciplina":"Nova disciplina",courseForm())+
+  card(`Disciplinas do ${termOf().q}º quadrimestre de ${termOf().y}`,list.length?list.map(c=>`<div class="task"><span class="t"><b>${esc(c.name)}</b><small>${esc(c.kind)}${c.credits!==""&&c.credits!=null?" · "+esc(c.credits)+" créd.":""}${c.days&&c.days.length?" · "+courseDays(c):""}${c.start?" · "+esc(c.start)+(c.end?"–"+esc(c.end):""):""}</small></span>
+    <select style="width:auto" onchange="setCourseStatus('${c.id}',this.value)">${["Cursando","Aprovada","Reprovada","Trancada"].map(s=>`<option ${s===(c.status||"Cursando")?'selected':''}>${s}</option>`).join("")}</select>
+    <button class="soft" onclick="editCourse('${c.id}')">Editar</button><button class="soft" onclick="delCourse('${c.id}')">×</button></div>`).join(""):'<p class="muted">Nenhuma disciplina neste período ainda. Cadastre a primeira acima ♡</p>');
+}
+function saveCourse(e){
+  const f=fd(e);
+  const data={name:String(f.get("name")).trim(),credits:f.get("credits")===""?"":Number(f.get("credits")),kind:f.get("kind"),start:f.get("start")||"",end:f.get("end")||"",days:f.getAll("days").map(Number).sort()};
+  if(!data.name)return false;
+  if(ui.editCourse){const c=S.fac.courses.find(x=>x.id===ui.editCourse);if(c)Object.assign(c,data);ui.editCourse=null}
+  else S.fac.courses.push(Object.assign({id:uid(),q:termOf().q,y:termOf().y,status:"Cursando",grades:[]},data));
+  save();render();return false;
+}
+function editCourse(id){ui.editCourse=id;render();window.scrollTo({top:0,behavior:"smooth"})}
+function cancelCourse(){ui.editCourse=null;render()}
+function setCourseStatus(id,v){const c=S.fac.courses.find(x=>x.id===id);if(c){c.status=v;save()}}
+function delCourse(id){
+  const c=S.fac.courses.find(x=>x.id===id);if(!c||!confirm(`Excluir "${c.name}"? As notas e provas dela também serão apagadas.`))return;
+  S.fac.courses=S.fac.courses.filter(x=>x.id!==id);S.fac.evals=S.fac.evals.filter(e=>e.courseId!==id);
+  if(ui.editCourse===id)ui.editCourse=null;save();render();
+}
+function facGrade(){
+  const list=termCourses();
+  const cols=DAYN.map((n,i)=>{
+    const items=list.filter(c=>(c.days||[]).includes(i+1)).sort((a,b)=>(a.start||"99").localeCompare(b.start||"99"));
+    return `<div class="day"><b>${n}</b>${items.map(c=>`<div class="slot">${esc(c.name)}<small>${c.start?esc(c.start)+(c.end?"–"+esc(c.end):""):"sem horário"}</small></div>`).join("")||'<span class="muted">—</span>'}</div>`;
+  }).join("");
+  const none=list.filter(c=>!(c.days||[]).length);
+  return card("Minha grade semanal",list.length?`<div class="week6">${cols}</div>${none.length?`<p class="muted" style="margin-top:10px">Sem dia definido: ${none.map(c=>esc(c.name)).join(", ")}</p>`:""}`:'<p class="muted">Cadastre disciplinas com dias e horários para montar sua grade ♡</p>');
+}
+function facAval(){
+  const list=termCourses(), ids=list.map(c=>c.id);
+  const evs=S.fac.evals.filter(e=>ids.includes(e.courseId)).sort((a,b)=>a.date.localeCompare(b.date));
+  const form=list.length?`<form class="stack" onsubmit="return addEval(event)"><div class="form-grid">
+    <label>Disciplina<select name="course">${list.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></label>
+    <label>Tipo<select name="kind"><option value="prova">Prova</option><option value="trabalho">Trabalho</option></select></label>
+    <label class="span2">Título<input name="title" required maxlength="80" placeholder="Ex.: P1, Trabalho final"></label>
+    <label>Data<input name="date" type="date" required></label></div>
+    <div><button class="action" type="submit">Adicionar</button></div></form>`:'<p class="muted">Cadastre uma disciplina primeiro, na aba Disciplinas ♡</p>';
+  return card("Nova prova ou trabalho",form)+card("Próximas entregas",evs.length?evs.map(e=>{
+    const c=list.find(x=>x.id===e.courseId),dl=daysLeft(e.date);
+    const tag=e.done?"":dl<0?`<em class="tag late">atrasada</em>`:dl===0?`<em class="tag soon">hoje</em>`:dl<=7?`<em class="tag soon">em ${dl} ${dl===1?"dia":"dias"}</em>`:"";
+    return `<div class="task ${e.done?'done':''}"><input type="checkbox" ${e.done?'checked':''} onchange="toggleEval('${e.id}')"><span class="t"><span class="pill ${e.kind}">${KIND_LABEL[e.kind]}</span>${esc(e.title)}${tag}<small>${esc(c?c.name:"")} · ${fmtDate(e.date)}</small></span><button class="soft" onclick="delEval('${e.id}')">×</button></div>`}).join(""):'<p class="muted">Nenhuma prova ou trabalho cadastrado.</p>');
+}
+function addEval(e){const f=fd(e);S.fac.evals.push({id:uid(),courseId:f.get("course"),kind:f.get("kind"),title:String(f.get("title")).trim(),date:f.get("date"),done:false});save();render();return false}
+function toggleEval(id){const x=S.fac.evals.find(v=>v.id===id);if(x){x.done=!x.done;save();render()}}
+function delEval(id){S.fac.evals=S.fac.evals.filter(v=>v.id!==id);save();render()}
+function facNotas(){
+  const list=termCourses();
+  if(!list.length)return card("Notas e médias",'<p class="muted">Cadastre disciplinas para lançar suas notas ♡</p>');
+  return list.map(c=>{const a=avg(c);return card(esc(c.name),
+    ((c.grades||[]).length?`<table><thead><tr><th>Avaliação</th><th class="num">Nota</th><th class="num">Peso</th><th></th></tr></thead><tbody>${c.grades.map(g=>`<tr><td>${esc(g.name)}</td><td class="num">${num(g.value)}</td><td class="num">${num(g.weight||1)}</td><td class="num"><button class="soft" onclick="delGrade('${c.id}','${g.id}')">×</button></td></tr>`).join("")}</tbody></table>`:'<p class="muted">Nenhuma nota lançada.</p>')+
+    `<form class="row wrap" style="margin-top:10px" onsubmit="return addGrade(event,'${c.id}')"><input name="gname" required maxlength="40" placeholder="Avaliação (P1, T1...)"><input name="value" type="number" step="0.01" min="0" max="100" required placeholder="Nota" style="max-width:100px"><input name="weight" type="number" step="0.01" min="0.01" placeholder="Peso (1)" style="max-width:110px"><button class="action" type="submit">Lançar</button></form>`,
+    `<span class="avg">${a==null?"sem média":"Média "+num(a)}</span>`)}).join("");
+}
+function addGrade(e,id){const f=fd(e),c=S.fac.courses.find(x=>x.id===id);if(c){c.grades=c.grades||[];c.grades.push({id:uid(),name:String(f.get("gname")).trim(),value:Number(f.get("value")),weight:Number(f.get("weight"))||1});save();render()}return false}
+function delGrade(cid,gid){const c=S.fac.courses.find(x=>x.id===cid);if(c){c.grades=c.grades.filter(g=>g.id!==gid);save();render()}}
+function facHist(){
+  const all=S.fac.courses;
+  if(!all.length)return card("Histórico",'<p class="muted">Quando você cadastrar disciplinas, o histórico de todos os períodos aparece aqui ♡</p>');
+  const terms=[...new Set(all.map(c=>c.y+"-"+c.q))].sort().reverse();
+  const ok=all.filter(c=>c.status==="Aprovada");
+  const cred=ok.reduce((a,c)=>a+(Number(c.credits)||0),0);
+  const sum=`<div class="tiles"><div class="tile"><span>Disciplinas aprovadas</span><b>${ok.length}</b></div><div class="tile"><span>Créditos concluídos</span><b>${cred}</b></div><div class="tile"><span>Períodos cursados</span><b>${terms.length}</b></div></div>`;
+  return sum+terms.map(k=>{const [y,q]=k.split("-");const cs=all.filter(c=>c.y===Number(y)&&c.q===Number(q));
+    return card(`${q}º quadrimestre de ${y}`,`<table><thead><tr><th>Disciplina</th><th class="num">Créd.</th><th class="num">Média</th><th>Situação</th></tr></thead><tbody>${cs.map(c=>{const a=avg(c);return `<tr><td>${esc(c.name)}<br><span class="muted">${esc(c.kind)}</span></td><td class="num">${esc(c.credits===""||c.credits==null?"—":c.credits)}</td><td class="num">${a==null?"—":num(a)}</td><td>${esc(c.status||"Cursando")}</td></tr>`}).join("")}</tbody></table>`)}).join("");
+}
+
+// ---------- Finanças ----------
+const finKey=()=>monthKey(ui.finY,ui.finM);
+const appears=(it,k)=>k>=it.month&&(k===it.month||(it.rec&&(!it.end||k<=it.end)));
+const prevKey=k=>{let [y,m]=k.split("-").map(Number);m--;if(m<1){m=12;y--}return `${y}-${pad(m)}`};
+function finTotals(k){
+  const inc=S.finance.income.filter(i=>appears(i,k)).reduce((a,i)=>a+i.value,0);
+  const exp=S.finance.items.filter(i=>appears(i,k)).reduce((a,i)=>a+i.value,0);
+  return {inc,exp,bal:inc-exp};
+}
+function finMove(d){let m=ui.finM+d,y=ui.finY;if(m<0){m=11;y--}if(m>11){m=0;y++}ui.finM=m;ui.finY=y;render()}
+function finGo(m){ui.finM=m;render()}
+function finRow(kind,it){return `<div class="task"><span class="t">${esc(it.desc)}${it.rec?'<em class="tag">todo mês</em>':''}</span><b class="amount ${kind}">${kind==="income"?"+":"−"} ${brl(it.value)}</b><button class="soft" onclick="finRemove('${kind}','${it.id}')">×</button></div>`}
+function finForm(onsubmit,ph,recDefault){return `<form class="row wrap" style="margin-top:10px" onsubmit="${onsubmit}"><input name="desc" required maxlength="60" placeholder="${ph}"><input name="value" type="number" min="0.01" step="0.01" required placeholder="Valor (R$)" style="max-width:130px"><label class="chip"><input type="checkbox" name="rec" ${recDefault?'checked':''}> repete todo mês</label><button class="action" type="submit">Adicionar</button></form>`}
+function renderFin(){
+  const k=finKey(),T=finTotals(k),F=S.finance;
+  const inc=F.income.filter(i=>appears(i,k));
+  const topics=F.topics.map(t=>{
+    const its=F.items.filter(i=>i.topic===t.id&&appears(i,k)),sum=its.reduce((a,i)=>a+i.value,0);
+    return card(esc(t.name),(its.length?its.map(i=>finRow("item",i)).join(""):'<p class="muted">Nada lançado neste mês.</p>')+finForm(`return addFin(event,'item','${t.id}')`,"Ex.: Aluguel, Internet...",t.fixed),
+      `<span style="display:flex;gap:6px;align-items:center"><span class="avg">${brl(sum)}</span><button class="soft" title="Renomear" onclick="renameTopic('${t.id}')">✎</button><button class="soft" title="Excluir tópico" onclick="delTopic('${t.id}')">×</button></span>`);
+  }).join("");
+  const rows=MN.map((n,m)=>{const kk=monthKey(ui.finY,m),x=finTotals(kk);return `<tr class="click ${m===ui.finM?'cur':''}" onclick="finGo(${m})"><td>${n}</td><td class="num">${brl(x.inc)}</td><td class="num">${brl(x.exp)}</td><td class="num ${x.bal<0?'neg':'pos'}">${brl(x.bal)}</td></tr>`}).join("");
+  return `<h2>♡ Minhas finanças</h2><p class="sub">Cada gasto que você lança já é descontado do saldo do mês.</p>
+  <div class="month-nav"><button class="soft" onclick="finMove(-1)">‹</button><b>${MN[ui.finM]} ${ui.finY}</b><button class="soft" onclick="finMove(1)">›</button></div>
+  <div class="tiles"><div class="tile"><span>Receitas</span><b>${brl(T.inc)}</b></div><div class="tile"><span>Despesas</span><b>${brl(T.exp)}</b></div><div class="tile ${T.bal<0?'neg':''}"><span>Saldo do mês</span><b>${brl(T.bal)}</b></div></div>
+  ${card("Receitas",(inc.length?inc.map(i=>finRow("income",i)).join(""):'<p class="muted">Nenhuma receita neste mês.</p>')+finForm("return addFin(event,'income')","Ex.: Salário, Mesada...",false),`<span class="avg">${brl(T.inc)}</span>`)}
+  ${topics}
+  ${card("Novo tópico de gastos",`<form class="row wrap" onsubmit="return addTopic(event)"><input name="name" required maxlength="40" placeholder="Ex.: Mercado, Lazer, Assinaturas..."><label class="chip"><input type="checkbox" name="fixed"> gastos fixos (repetem todo mês)</label><button class="action" type="submit">Criar tópico</button></form>`)}
+  ${card(`Resumo de ${ui.finY}`,`<table><thead><tr><th>Mês</th><th class="num">Receitas</th><th class="num">Despesas</th><th class="num">Saldo</th></tr></thead><tbody>${rows}</tbody></table><p class="muted" style="margin-top:8px">Toque em um mês para abrir os detalhes.</p>`)}`;
+}
+function addFin(e,kind,topic){
+  const f=fd(e),value=Number(f.get("value"));if(!(value>0))return false;
+  const it={id:uid(),desc:String(f.get("desc")).trim(),value,month:finKey(),rec:f.get("rec")==="on"};
+  if(kind==="income")S.finance.income.push(it);else{it.topic=topic;S.finance.items.push(it)}
+  save();render();return false;
+}
+function finRemove(kind,id){
+  const list=kind==="income"?S.finance.income:S.finance.items,it=list.find(x=>x.id===id);if(!it)return;
+  const k=finKey();
+  if(it.rec&&k>it.month){
+    if(!confirm(`Parar de repetir "${it.desc}" a partir de ${MN[ui.finM]} ${ui.finY}? Os meses anteriores continuam como estão.`))return;
+    it.end=prevKey(k);
+  }else{
+    if(it.rec&&!confirm(`Apagar "${it.desc}" e todos os meses em que ele se repete?`))return;
+    const i=list.indexOf(it);list.splice(i,1);
+  }
+  save();render();
+}
+function addTopic(e){const f=fd(e),n=String(f.get("name")).trim();if(n){S.finance.topics.push({id:uid(),name:n,fixed:f.get("fixed")==="on"});save();render()}return false}
+function renameTopic(id){const t=S.finance.topics.find(x=>x.id===id);if(!t)return;const n=prompt("Novo nome do tópico:",t.name);if(n&&n.trim()){t.name=n.trim();save();render()}}
+function delTopic(id){const t=S.finance.topics.find(x=>x.id===id);if(!t||!confirm(`Excluir o tópico "${t.name}"? Todos os gastos dele, em todos os meses, serão apagados.`))return;S.finance.topics=S.finance.topics.filter(x=>x.id!==id);S.finance.items=S.finance.items.filter(i=>i.topic!==id);save();render()}
+
+// ---------- Compromissos (médicos e outros) ----------
+function renderComp(){
+  const kind=ui.compTab,isMed=kind==="medico";
+  const tabs=`<div class="tabs"><button class="${isMed?'active':''}" onclick="compTab('medico')">🩺 Médicos</button><button class="${!isMed?'active':''}" onclick="compTab('compromisso')">💅 Unha, salão e outros</button></div>`;
+  const form=card(isMed?"Nova consulta":"Novo compromisso",`<form class="stack" onsubmit="return addAppt(event,'${kind}')"><div class="form-grid">
+    <label class="span2">${isMed?"Médico ou especialidade":"O que é?"}<input name="title" required maxlength="80" placeholder="${isMed?"Ex.: Dermatologista":"Ex.: Unha, Salão, Depilação"}"></label>
+    <label>Data<input name="date" type="date" required value="${todayStr()}"></label>
+    <label>Hora<input name="time" type="time"></label>
+    <label class="span2">Observação<input name="note" maxlength="120" placeholder="${isMed?"Local, exames, o que levar...":"Local, valor, profissional..."}"></label></div>
+    <div><button class="action" type="submit">Adicionar</button></div></form>`);
+  const mine=S.appts.filter(a=>a.kind===kind);
+  const t=todayStr();
+  const up=mine.filter(a=>!a.done).sort((a,b)=>evKey(a).localeCompare(evKey(b)));
+  const dn=mine.filter(a=>a.done).sort((a,b)=>evKey(b).localeCompare(evKey(a)));
+  const row=a=>{const dl=daysLeft(a.date);const tag=a.done?"":dl<0?`<em class="tag late">já passou</em>`:dl===0?`<em class="tag soon">hoje</em>`:dl<=7?`<em class="tag soon">em ${dl} ${dl===1?"dia":"dias"}</em>`:"";
+    return `<div class="task ${a.done?'done':''}"><input type="checkbox" ${a.done?'checked':''} onchange="toggleAppt('${a.id}')"><span class="t">${esc(a.title)}${tag}<small>${fmtDate(a.date)}${a.time?" às "+esc(a.time):""}${a.note?" · "+esc(a.note):""}</small></span><button class="soft" onclick="delAppt('${a.id}')">×</button></div>`};
+  return `<h2>♡ Compromissos</h2><p class="sub">Consultas e horários marcados. Tudo aparece no calendário do início.</p>${tabs}${form}
+  ${card("Agendados",up.length?up.map(row).join(""):'<p class="muted">Nada agendado por aqui ♡</p>')}
+  ${dn.length?card("Concluídos",dn.map(row).join("")):""}`;
+}
+function compTab(k){ui.compTab=k;render()}
+function addAppt(e,kind){const f=fd(e);S.appts.push({id:uid(),kind,title:String(f.get("title")).trim(),date:f.get("date"),time:f.get("time")||"",note:String(f.get("note")||"").trim(),done:false});save();render();return false}
+function toggleAppt(id){const a=S.appts.find(x=>x.id===id);if(a){a.done=!a.done;save();render()}}
+function delAppt(id){S.appts=S.appts.filter(x=>x.id!==id);save();render()}
+
+// ---------- Hábitos ----------
+function renderHabits(){
+  const t=todayStr(),done=S.checks[t]||[];
+  const n=S.habits.filter(h=>done.includes(h.id)).length,pct=S.habits.length?Math.round(n*100/S.habits.length):0;
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d});
+  const week=S.habits.length?`<table><thead><tr><th>Hábito</th>${days.map(d=>`<th class="num">${DOW[d.getDay()][0]}</th>`).join("")}</tr></thead><tbody>${S.habits.map(h=>`<tr><td>${esc(h.name)}</td>${days.map(d=>{const on=(S.checks[ymd(d)]||[]).includes(h.id);return `<td class="num"><span class="hab-dot ${on?'on':''}">${on?"✓":"·"}</span></td>`}).join("")}</tr>`).join("")}</tbody></table>`:"";
+  return `<h2>♡ Meus hábitos</h2><p class="sub">Pequenos cuidados que fazem diferença. Marque o que já fez hoje!</p>
+  ${card("Checklist de hoje",(S.habits.length?S.habits.map(h=>`<div class="task"><input type="checkbox" ${done.includes(h.id)?'checked':''} onchange="toggleHabit('${h.id}')"><span class="t">${esc(h.name)}</span><button class="soft" onclick="removeHabit('${h.id}')">×</button></div>`).join("")+`<p class="muted" style="margin-top:8px">${pct}% dos hábitos concluídos hoje ♡</p>`:'<p class="muted">Você ainda não tem hábitos. Adicione o primeiro abaixo ♡</p>'))}
+  ${card("Novo hábito",`<form class="row" onsubmit="return addHabit(event)"><input name="name" required maxlength="60" placeholder="Ex.: Caminhar 20 minutos"><button class="action" type="submit">Adicionar</button></form>`)}
+  ${week?card("Últimos 7 dias",week):""}`;
+}
+function addHabit(e){const n=String(fd(e).get("name")).trim();if(n){S.habits.push({id:uid(),name:n});save();stats();render()}return false}
+function toggleHabit(id){const t=todayStr(),a=S.checks[t]||(S.checks[t]=[]),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);save();stats();render()}
+function removeHabit(id){const h=S.habits.find(x=>x.id===id);if(!h||!confirm(`Excluir o hábito "${h.name}"?`))return;S.habits=S.habits.filter(x=>x.id!==id);Object.keys(S.checks).forEach(d=>{S.checks[d]=S.checks[d].filter(x=>x!==id)});save();stats();render()}
+
+// ---------- Compras ----------
+function renderShop(){return `<h2>♡ Minha lista de compras</h2><p class="sub">Mercado, faculdade, casa e desejos.</p>${card("Adicionar item",`<form class="row" onsubmit="return addShop(event)"><input name="title" required placeholder="O que você precisa comprar?"><button class="action" type="submit">Adicionar</button></form>`)}${card("Minha lista",S.shopping.length?S.shopping.map((x,i)=>`<div class="task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleShop(${i})"><span class="t">${esc(x.name)}</span><button class="soft" onclick="removeShop(${i})">×</button></div>`).join(""):'<p class="muted">Lista vazia ♡</p>')}`}
+function addShop(e){const v=String(fd(e).get("title")).trim();if(v){S.shopping.push({name:v,done:false});save();render()}return false}
 function toggleShop(i){S.shopping[i].done=!S.shopping[i].done;save();render()}
 function removeShop(i){S.shopping.splice(i,1);save();render()}
-function saveNotes(){S.notes=$("notes").value;save();alert("Anotação salva ♡")}
-function finance(){S.income=Number($("income").value)||0;S.expenses=Number($("expenses").value)||0;$("balance").textContent="Saldo: "+brl(S.income-S.expenses);save()}
+
+// ---------- Render ----------
+function render(){
+  const map={"Início":renderHome,"Agenda":renderAgenda,"Tarefas":renderTasks,"Faculdade":renderFac,"Finanças":renderFin,"Compromissos":renderComp,"Hábitos":renderHabits,"Compras":renderShop};
+  $("content").innerHTML=(map[current]||renderHome)();
+}
 
 // ---------- Entrada com senha ----------
 async function showApp(){
@@ -161,6 +544,7 @@ async function showApp(){
   $("app").classList.remove("hidden");
   setStatus("Carregando...");
   await pullCloud();
+  ui.calSel=todayStr();
   nav();render();stats();
 }
 function toGate(){
