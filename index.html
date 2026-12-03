@@ -670,17 +670,22 @@ function editProfile(){
   </form>`);
 }
 function pvInit(f){$("pv-avatar").textContent=initialsFrom(f.elements.name.value,f.elements.initials.value)}
+let lastErr="";
 async function setCover(file){
-  if(!sb||!user||!canSync)return false;
+  lastErr="";
+  if(!sb||!user){lastErr="você não está conectada";return false}
+  if(!canSync){lastErr="sem conexão com a nuvem, recarregue a página";return false}
+  let blob;
+  try{blob=await compressImage(file,1600)}
+  catch(err){console.error(err);lastErr="não consegui ler essa imagem";return false}
   try{
-    const blob=await compressImage(file,1600);
     const path=`${user.id}/cover-${Date.now()}.jpg`;
     const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg",upsert:false});
-    if(error){console.error(error);return false}
+    if(error){console.error(error);lastErr=error.message||"erro no armazenamento";return false}
     const old=S.profile.cover;S.profile.cover=path;
     if(old)sb.storage.from(BUCKET).remove([old]);
     await loadCover();return true;
-  }catch(err){console.error(err);return false}
+  }catch(err){console.error(err);lastErr=(err&&err.message)||"erro inesperado";return false}
 }
 async function saveProfile(e){
   e.preventDefault();
@@ -692,7 +697,7 @@ async function saveProfile(e){
   }
   if(file){
     msg.textContent="Enviando a capa...";
-    if(!(await setCover(file))){msg.textContent="Não foi possível enviar a capa. Tente outra imagem.";save();paintHeader();return false}
+    if(!(await setCover(file))){msg.textContent=`Não foi possível enviar a capa (${lastErr||"motivo desconhecido"}).`;save();paintHeader();return false}
   }
   save();paintHeader();closeModal();render();return false;
 }
@@ -726,7 +731,7 @@ async function uploadFiles(e){
     const safe=file.name.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9._-]/g,"_");
     const path=`${user.id}/docs/${uid()}-${safe}`;
     const {error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});
-    if(error){console.error(error);fail.push(file.name);continue}
+    if(error){console.error(error);fail.push(`${file.name} (${error.message||"erro"})`);continue}
     S.files.push({id:uid(),name:file.name,size:file.size,type:file.type,path,cat,added:todayStr()});ok++;
   }
   save();render();
