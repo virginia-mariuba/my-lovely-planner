@@ -297,7 +297,7 @@ async function pushCloud(){
 async function pullCloud(){
   canSync=false;
   const {data,error}=await sb.from("planner").select("data").eq("user_id",user.id).maybeSingle();
-  if(error){console.error(error);S=norm(readCache());setStatus("Sem conexão com a nuvem. Recarregue a página.");return}
+  if(error){console.error(error);S=norm(readCache());setStatus(`Sem conexão com a nuvem (${error.message||error.code||"erro"}). Recarregue a página.`);return}
   canSync=true;
   if(data&&data.data&&Object.keys(data.data).length){S=norm(data.data);setStatus("Salvo ♡")}
   else{S=norm(readCache());await pushCloud()}
