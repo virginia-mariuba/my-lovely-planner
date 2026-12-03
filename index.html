@@ -8,13 +8,13 @@
 <title>My Lovely Planner ♡</title>
 <style>
 :root{
-  --h:335;--sn:100;
+  --h:335;--sn:100;--al:56;
   --bg:hsl(var(--h) calc(var(--sn)*1%) 98%);--bg2:hsl(var(--h) calc(var(--sn)*1%) 95%);
   --card:#fff;--field:#fff;--soft:hsl(var(--h) calc(var(--sn)*1%) 99%);
   --line:hsl(var(--h) calc(var(--sn)*.55%) 92%);--line2:hsl(var(--h) calc(var(--sn)*.45%) 87%);
   --ink:hsl(var(--h) calc(var(--sn)*.25%) 31%);--muted:hsl(var(--h) calc(var(--sn)*.18%) 45%);
   --rose:hsl(var(--h) calc(var(--sn)*.35%) 38%);
-  --accent:hsl(var(--h) calc(var(--sn)*.5%) 56%);--accent-d:hsl(var(--h) calc(var(--sn)*.5%) 46%);
+  --accent:hsl(var(--h) calc(var(--sn)*.5%) calc(var(--al)*1%));--accent-d:hsl(var(--h) calc(var(--sn)*.5%) calc(var(--al)*1% - 10%));
   --hover:hsl(var(--h) calc(var(--sn)*1%) 96%);--active:hsl(var(--h) calc(var(--sn)*.7%) 90%);
   --pink:hsl(var(--h) calc(var(--sn)*.8%) 94%);--lilac:hsl(275 55% 94%);--peach:hsl(38 100% 92%);--green:hsl(145 30% 92%);
   --pill-bg:hsl(275 50% 94%);--pill-fg:#7b56b0;
@@ -249,7 +249,7 @@ const DEFAULTS=()=>{const n=new Date();return{
   habits:[{id:"h1",name:"Beber água"},{id:"h2",name:"Ler ou estudar"},{id:"h3",name:"Fazer uma pausa para mim"},{id:"h4",name:"Organizar meu espaço"}],
   checks:{},
   profile:{name:"",initials:"",bio:"",cover:""},
-  theme:{hue:335,sn:100,dark:false},
+  theme:{hue:335,sn:100,al:56,dark:false},
   files:[],
   shopping:[{name:"Caderno",done:false},{name:"Canetas coloridas",done:false},{name:"Itens de higiene",done:false}],
   agenda:{},
@@ -601,9 +601,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
 // ---------- Cores ----------
 function applyTheme(t){
-  t=Object.assign({hue:335,sn:100,dark:false},t||{});
+  t=Object.assign({hue:335,sn:100,al:56,dark:false},t||{});
   const r=document.documentElement;
-  r.style.setProperty("--h",t.hue);r.style.setProperty("--sn",t.sn);r.classList.toggle("dark",!!t.dark);
+  r.style.setProperty("--h",t.hue);r.style.setProperty("--sn",t.sn);r.style.setProperty("--al",t.al);r.classList.toggle("dark",!!t.dark);
   const m=document.querySelector('meta[name=theme-color]');
   if(m)m.content=t.dark?"#1a1418":`hsl(${t.hue} ${Math.round(t.sn*.7)}% 90%)`;
   try{localStorage.setItem("mlp_theme",JSON.stringify(t))}catch{}
@@ -616,12 +616,14 @@ function openTheme(){
   const t=S.theme;
   openModal(`<h3>Cores do meu planner</h3>
   <div class="swatches">${PRESETS.map(([n,h,sn])=>`<button type="button" class="sw ${t.hue===h&&t.sn===sn?'on':''}" style="background:hsl(${h} ${Math.round(sn*.6)}% 68%)" title="${n}" aria-label="${n}" onclick="setTheme(${h},${sn})"></button>`).join("")}</div>
-  <label style="display:flex;align-items:center;gap:12px;margin-top:18px">Uma cor só minha <input type="color" value="${hslToHex(t.hue,Math.round(t.sn*.6),68)}" onchange="setCustom(this.value)"></label>
+  <label style="display:flex;align-items:center;gap:12px;margin-top:18px">Uma cor só minha <input type="color" value="${hslToHex(t.hue,Math.min(100,Math.round(t.sn*.5)),t.al||56)}" oninput="previewCustom(this.value)" onchange="setCustom(this.value)"></label><p class="muted" style="margin:6px 0 0">Escolha uma cor e veja o planner mudar na hora.</p>
   <label class="chip" style="margin-top:14px;width:fit-content"><input type="checkbox" ${t.dark?'checked':''} onchange="setDark(this.checked)"> modo escuro</label>
   <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="action" type="button" onclick="closeModal()">Pronto</button></div>`);
 }
-function setTheme(h,sn){S.theme.hue=h;S.theme.sn=sn;applyTheme(S.theme);save();openTheme()}
-function setCustom(hex){const c=hexToHsl(hex);S.theme.hue=Math.round(c.h);S.theme.sn=c.s<.12?0:100;applyTheme(S.theme);save();openTheme()}
+function setTheme(h,sn){S.theme.hue=h;S.theme.sn=sn;S.theme.al=56;applyTheme(S.theme);save();openTheme()}
+function customTheme(hex){const c=hexToHsl(hex);return{hue:Math.round(c.h),sn:c.s<.1?0:Math.max(20,Math.min(200,Math.round(c.s*200))),al:Math.max(36,Math.min(62,Math.round(c.l*100)))}}
+function previewCustom(hex){applyTheme(Object.assign({},S.theme,customTheme(hex)))}
+function setCustom(hex){Object.assign(S.theme,customTheme(hex));applyTheme(S.theme);save();document.querySelectorAll(".sw.on").forEach(b=>b.classList.remove("on"))}
 function setDark(v){S.theme.dark=!!v;applyTheme(S.theme);save()}
 
 // ---------- Perfil e capa ----------
