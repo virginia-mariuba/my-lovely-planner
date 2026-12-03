@@ -8,24 +8,46 @@
 <title>My Lovely Planner ♡</title>
 <style>
 :root{
-  --bg:#fff5f9;--card:#fff;--soft:#fff9fb;--line:#f4dde8;
-  --ink:#6b3f55;--muted:#9c6b84;--rose:#a45175;--accent:#d9779f;--accent-d:#c4608a;
-  --pink:#fce4ee;--lilac:#f0e4f7;--peach:#fff0d9;--green:#e5f0e9;--danger:#b4415f;
-  --shadow:0 10px 30px #b76c8d14;
+  --h:335;--sn:100;
+  --bg:hsl(var(--h) calc(var(--sn)*1%) 98%);--bg2:hsl(var(--h) calc(var(--sn)*1%) 95%);
+  --card:#fff;--field:#fff;--soft:hsl(var(--h) calc(var(--sn)*1%) 99%);
+  --line:hsl(var(--h) calc(var(--sn)*.55%) 92%);--line2:hsl(var(--h) calc(var(--sn)*.45%) 87%);
+  --ink:hsl(var(--h) calc(var(--sn)*.25%) 31%);--muted:hsl(var(--h) calc(var(--sn)*.18%) 45%);
+  --rose:hsl(var(--h) calc(var(--sn)*.35%) 38%);
+  --accent:hsl(var(--h) calc(var(--sn)*.5%) 56%);--accent-d:hsl(var(--h) calc(var(--sn)*.5%) 46%);
+  --hover:hsl(var(--h) calc(var(--sn)*1%) 96%);--active:hsl(var(--h) calc(var(--sn)*.7%) 90%);
+  --pink:hsl(var(--h) calc(var(--sn)*.8%) 94%);--lilac:hsl(275 55% 94%);--peach:hsl(38 100% 92%);--green:hsl(145 30% 92%);
+  --pill-bg:hsl(275 50% 94%);--pill-fg:#7b56b0;
+  --shadow:0 10px 30px hsl(var(--h) 40% 50%/.10);
+  --danger:#b4415f;--pos:#3f8a64;--overlay:#0006;
   --c-medico:#b08be0;--c-compromisso:#f08fb4;--c-prova:#f0a44b;--c-trabalho:#6bbf94;
+  color-scheme:light;
+}
+:root.dark{
+  --bg:hsl(var(--h) calc(var(--sn)*.3%) 9%);--bg2:hsl(var(--h) calc(var(--sn)*.3%) 12%);
+  --card:hsl(var(--h) calc(var(--sn)*.22%) 14%);--field:hsl(var(--h) calc(var(--sn)*.22%) 11%);--soft:hsl(var(--h) calc(var(--sn)*.22%) 17%);
+  --line:hsl(var(--h) calc(var(--sn)*.2%) 22%);--line2:hsl(var(--h) calc(var(--sn)*.2%) 29%);
+  --ink:hsl(var(--h) calc(var(--sn)*.3%) 90%);--muted:hsl(var(--h) calc(var(--sn)*.2%) 68%);
+  --rose:hsl(var(--h) calc(var(--sn)*.5%) 80%);
+  --accent:hsl(var(--h) calc(var(--sn)*.5%) 58%);--accent-d:hsl(var(--h) calc(var(--sn)*.5%) 50%);
+  --hover:hsl(var(--h) calc(var(--sn)*.25%) 19%);--active:hsl(var(--h) calc(var(--sn)*.35%) 26%);
+  --pink:hsl(var(--h) calc(var(--sn)*.3%) 21%);--lilac:hsl(275 25% 22%);--peach:hsl(38 30% 21%);--green:hsl(145 20% 20%);
+  --pill-bg:hsl(275 25% 26%);--pill-fg:#d4bdf2;
+  --shadow:0 10px 30px #0006;--danger:#ff8da7;--pos:#7fd1a6;--overlay:#000a;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(180deg,#ffeef5 0,var(--bg) 420px) no-repeat,var(--bg);font-family:ui-rounded,"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);line-height:1.45}
+body{margin:0;background:linear-gradient(180deg,var(--bg2) 0,var(--bg) 420px) no-repeat,var(--bg);font-family:ui-rounded,"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);line-height:1.45}
 .hidden{display:none!important}
 button{font-family:inherit}
 .app{max-width:1180px;margin:auto;padding:26px 20px 60px}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
 .eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}
-.brand{font-family:Georgia,serif;font-size:34px;color:#9b4f72;margin:4px 0}
-.flower{width:52px;height:52px;border-radius:50%;background:#f9d7e5;display:grid;place-items:center;font-size:26px;flex:none}
-.head-right{display:flex;align-items:center;gap:12px}
-.hero{background:linear-gradient(135deg,#fff 0,#fff7fb 100%);border:1px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}
-.hero h2{font-family:Georgia,serif;font-size:26px;margin:4px 0 6px}
+.brand{font-family:Georgia,serif;font-size:34px;color:var(--rose);margin:4px 0}
+.flower{width:52px;height:52px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font-size:26px;flex:none}
+.head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 24px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}
+.hero h2{font-family:Georgia,serif;font-size:26px;margin:4px 0 6px;color:var(--rose)}
 .hero p{color:var(--muted);margin:0}
 .stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .stat{background:var(--pink);border-radius:14px;padding:11px 16px;min-width:108px}
@@ -36,92 +58,116 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .sidebar{position:sticky;top:14px}
 .side-title{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:bold;margin:4px 8px 10px}
 .nav{display:grid;gap:4px}
-.nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:12px;color:#89536d;font-size:14px;cursor:pointer}
-.nav button:hover{background:#fbe9f1}
-.nav button.active{background:#f6d3e2;color:#914d6d;font-weight:700}
-.content{min-height:520px;padding:24px}
-.content h2{font:bold 26px Georgia,serif;color:#984f71;margin:0 0 6px}
+.nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:12px;color:var(--ink);font-size:14px;cursor:pointer}
+.nav button:hover{background:var(--hover)}
+.nav button.active{background:var(--active);color:var(--rose);font-weight:700}
+.content{min-height:520px;padding:24px;overflow:hidden}
+.content h2{font:bold 26px Georgia,serif;color:var(--rose);margin:0 0 6px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
 .card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-.card h3{font-size:15px;margin:0 0 12px;color:#91536f;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card.note{background:#f7ecf9}
-input,textarea,select{font:inherit;border:1px solid #efd5e0;border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink);width:100%;outline-color:#d78eac;min-width:0}
+.card h3{font-size:15px;margin:0 0 12px;color:var(--rose);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card.note{background:var(--lilac)}
+input,textarea,select{font:inherit;border:1px solid var(--line2);border-radius:10px;padding:9px 10px;background:var(--field);color:var(--ink);width:100%;outline-color:var(--accent);min-width:0}
 input[type=checkbox]{width:auto;accent-color:var(--accent)}
+input[type=file]{padding:7px}
+input[type=color]{padding:2px;height:38px;width:60px;cursor:pointer}
 textarea{resize:vertical;min-height:70px}
 label{font-size:12px;color:var(--muted);font-weight:700;display:grid;gap:4px}
 button.action{border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;padding:10px 16px;cursor:pointer}
 button.action:hover{background:var(--accent-d)}button.action:disabled{opacity:.6;cursor:default}
-button.soft{border:1px solid #efd5e0;border-radius:10px;background:#fff;color:var(--rose);padding:7px 11px;cursor:pointer;font-size:13px}
-button.soft:hover{background:#fdf0f6}
+button.soft{border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--rose);padding:7px 11px;cursor:pointer;font-size:13px}
+button.soft:hover{background:var(--hover)}
+button.link{background:none;border:0;color:var(--accent-d);text-decoration:underline;cursor:pointer;font-size:13px;padding:4px}
 .row{display:flex;gap:9px;align-items:center}.row.wrap{flex-wrap:wrap}.row input{flex:1;min-width:120px}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
 .span2{grid-column:span 2}
 .stack{display:grid;gap:10px}
-.task{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f6e6ee}
+.task{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .task:last-child{border:0}
-.task.done .t{text-decoration:line-through;color:#b99aaa}
+.task.done .t{text-decoration:line-through;opacity:.55}
 .task .t{flex:1;font-size:14px;min-width:0;overflow-wrap:anywhere}
 .task small{display:block;color:var(--muted);font-size:12px}
 .muted{font-size:12px;color:var(--muted)}
-.pill{display:inline-block;padding:3px 9px;background:#f5e8f7;border-radius:99px;color:#946b9d;font-size:11px;margin-right:4px;font-weight:700}
+.pill{display:inline-block;padding:3px 9px;background:var(--pill-bg);border-radius:99px;color:var(--pill-fg);font-size:11px;margin-right:4px;font-weight:700}
 .pill.prova{background:#fff0d9;color:#b3771f}.pill.trabalho{background:#e2f2ea;color:#3f8a64}.pill.medico{background:#efe6fa;color:#7b56b0}.pill.compromisso{background:#fde4ee;color:#b24c78}
-.tag{font-style:normal;font-size:10px;background:#f5e8f7;color:#946b9d;border-radius:99px;padding:2px 7px;margin-left:6px;white-space:nowrap}
-.tag.late{background:#fde2e8;color:var(--danger)}.tag.soon{background:#fff0d9;color:#b3771f}
+.tag{font-style:normal;font-size:10px;background:var(--pill-bg);color:var(--pill-fg);border-radius:99px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.tag.late{background:#fde2e8;color:#b4415f}.tag.soon{background:#fff0d9;color:#b3771f}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
-.tabs button{border:1px solid var(--line);background:#fff;color:var(--rose);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:13px}
+.tabs button{border:1px solid var(--line2);background:var(--card);color:var(--rose);border-radius:99px;padding:8px 14px;cursor:pointer;font-size:13px}
 .tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
-.month-nav b{font-family:Georgia,serif;font-size:20px;color:#984f71}
+.month-nav b{font-family:Georgia,serif;font-size:20px;color:var(--rose)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 .tile{border-radius:15px;padding:14px 16px;background:var(--pink)}
 .tile:nth-child(2){background:var(--lilac)}.tile:nth-child(3){background:var(--green)}
 .tile span{font-size:12px;color:var(--muted)}.tile b{display:block;font-size:20px;color:var(--rose);margin-top:3px}
 .tile.neg b{color:var(--danger)}
-.amount{font-size:14px;white-space:nowrap}.amount.item{color:var(--danger)}.amount.income{color:#3f8a64}
+.amount{font-size:14px;white-space:nowrap}.amount.item{color:var(--danger)}.amount.income{color:var(--pos)}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:8px 6px;text-align:left;border-bottom:1px solid #f6e6ee}
+th,td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
 td.num,th.num{text-align:right;white-space:nowrap}
-tr.cur td{background:#fdeaf2;font-weight:700}
-tr.click{cursor:pointer}tr.click:hover td{background:#fff1f7}
-.neg{color:var(--danger)}.pos{color:#3f8a64}
-/* calendário */
+tr.cur td{background:var(--active);font-weight:700}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}
+.neg{color:var(--danger)}.pos{color:var(--pos)}
 .cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;text-align:center;font-size:11px;color:var(--muted);font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal-cell{border:1px solid var(--line);background:#fff;border-radius:12px;min-height:58px;padding:6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;color:var(--ink);cursor:pointer;font-size:13px;text-align:left}
+.cal-cell{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:58px;padding:6px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;color:var(--ink);cursor:pointer;font-size:13px;text-align:left}
 .cal-cell.empty{border:0;background:transparent;cursor:default}
-.cal-cell:hover:not(.empty){background:#fff1f7}
+.cal-cell:hover:not(.empty){background:var(--hover)}
 .cal-cell.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
-.cal-cell.sel{background:#fbdce9}
+.cal-cell.sel{background:var(--active)}
 .dots{display:flex;gap:3px;flex-wrap:wrap}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .dot.medico{background:var(--c-medico)}.dot.compromisso{background:var(--c-compromisso)}.dot.prova{background:var(--c-prova)}.dot.trabalho{background:var(--c-trabalho)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:5px}
-/* grade de aulas */
 .week6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.day{background:#fceaf1;border-radius:12px;padding:10px 8px;min-height:90px}
-.day b{display:block;color:#a65b7b;font-size:12px;margin-bottom:6px}
-.slot{background:#fff;border-radius:8px;padding:6px 7px;font-size:12px;margin-bottom:5px;border-left:3px solid var(--accent)}
+.day{background:var(--pink);border-radius:12px;padding:10px 8px;min-height:90px}
+.day b{display:block;color:var(--rose);font-size:12px;margin-bottom:6px}
+.slot{background:var(--card);border-radius:8px;padding:6px 7px;font-size:12px;margin-bottom:5px;border-left:3px solid var(--accent)}
 .slot small{display:block;color:var(--muted)}
 .days{display:flex;gap:6px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 11px;font-size:13px;color:var(--ink);font-weight:400}
-.avg{font-size:13px;background:#f5e8f7;color:#7b56b0;border-radius:99px;padding:3px 10px;font-weight:700;white-space:nowrap}
-.hab-dot{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;text-align:center;font-size:11px;background:#f6e6ee;color:#c9a4b6}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:6px 11px;font-size:13px;color:var(--ink);font-weight:400}
+.avg{font-size:13px;background:var(--pill-bg);color:var(--pill-fg);border-radius:99px;padding:3px 10px;font-weight:700;white-space:nowrap}
+.hab-dot{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;text-align:center;font-size:11px;background:var(--line);color:var(--muted)}
 .hab-dot.on{background:var(--accent);color:#fff}
-footer{text-align:center;color:#b66c8d;font-size:12px;margin-top:20px}
+/* perfil */
+.profile{margin:-24px -24px 16px}
+.cover{height:180px;background:linear-gradient(135deg,var(--accent),hsl(calc(var(--h) + 40) 70% 72%)) center/cover no-repeat;position:relative}
+.profile-row{display:flex;align-items:flex-start;gap:14px;padding:12px 24px 0;flex-wrap:wrap}
+.avatar{width:92px;height:92px;border-radius:50%;background:var(--accent);color:#fff;border:4px solid var(--card);display:grid;place-items:center;font:700 32px Georgia,serif;letter-spacing:1px;flex:none;padding:0;cursor:pointer;overflow:hidden;position:relative;z-index:1}
+.avatar.sm{width:44px;height:44px;border:0;font-size:16px}
+.avatar.lg{cursor:default}
+.profile-row .avatar{margin-top:-58px}
+.pinfo{flex:1;min-width:160px}
+.pname{font:bold 22px Georgia,serif;color:var(--rose);overflow-wrap:anywhere}
+.pbio{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.profile-actions{display:flex;gap:8px}
+/* janelas */
+.modal{position:fixed;inset:0;background:var(--overlay);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:460px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:92vh;overflow:auto}
+.modal-card h3{margin:0 0 14px;font:bold 20px Georgia,serif;color:var(--rose)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line2);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.file-ico{font-size:24px;flex:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
 .gate{min-height:100vh;display:grid;place-items:center;padding:20px}
-.gate-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 30px;box-shadow:var(--shadow);max-width:400px;width:100%;text-align:center}
+.gate-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 30px;box-shadow:var(--shadow);max-width:400px;width:100%;text-align:center}
 .gate-card .flower{margin:0 auto 14px}
 .gate-card form{display:grid;gap:8px;text-align:left;margin-top:20px}
 .gate-card button.action{width:100%;margin-top:6px;padding:12px}
+.gate-links{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .error{color:var(--danger);font-size:13px;min-height:18px;margin:2px 0 0}
+.error.ok{color:var(--pos)}
 @media(max-width:820px){
   .app{padding:16px 12px 50px}.layout{grid-template-columns:1fr}
   .sidebar{position:static;padding:10px}.side-title{display:none}
-  .nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}.nav button{white-space:nowrap;background:#fff3f8}
+  .nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}.nav button{white-space:nowrap;background:var(--hover)}
   .hero{align-items:flex-start}.flower.big{display:none}
   .content{padding:16px}.brand{font-size:26px}
+  .profile{margin:-16px -16px 14px}.profile-row{padding:12px 16px 0}.cover{height:140px}.avatar{width:80px;height:80px;font-size:28px}.profile-row .avatar{margin-top:-52px}.avatar.sm{width:44px;height:44px;font-size:16px}
   .tiles{grid-template-columns:1fr}
   .week6{grid-template-columns:repeat(2,1fr)}
   .cal-cell{min-height:46px;padding:4px;font-size:12px}
@@ -136,14 +182,15 @@ footer{text-align:center;color:#b66c8d;font-size:12px;margin-top:20px}
     <div class="flower">♡</div>
     <div class="eyebrow">SEU PLANNER DIGITAL</div>
     <div class="brand">my lovely planner ♡</div>
-    <div class="muted">Entre para abrir o seu cantinho.</div>
+    <div class="muted" id="gate-sub">Entre para abrir o seu cantinho.</div>
     <form id="login-form">
       <label for="login-email">E-mail</label>
       <input id="login-email" type="email" autocomplete="username" required placeholder="seu e-mail">
       <label for="login-password">Senha</label>
-      <input id="login-password" type="password" autocomplete="current-password" required placeholder="sua senha">
+      <input id="login-password" type="password" autocomplete="current-password" required minlength="8" placeholder="sua senha">
       <button id="login-btn" class="action" type="submit">Entrar</button>
       <p id="gate-error" class="error" aria-live="polite"></p>
+      <div class="gate-links"><button type="button" class="link" id="gate-toggle" onclick="toggleGate()">Criar conta nova</button><button type="button" class="link" id="gate-forgot" onclick="forgotPassword()">Esqueci minha senha</button></div>
     </form>
   </div>
 </div>
@@ -151,12 +198,14 @@ footer{text-align:center;color:#b66c8d;font-size:12px;margin-top:20px}
 <div class="app hidden" id="app">
 <header>
   <div><div class="eyebrow">SEU PLANNER DIGITAL</div><div class="brand">my lovely planner ♡</div><div class="muted">Um lugar para colocar a vida em ordem, com carinho.</div></div>
-  <div class="head-right"><span class="muted" id="sync"></span><button class="soft" id="logout" type="button">Sair</button><div class="flower">♡</div></div>
+  <div class="head-right"><span class="muted" id="sync"></span><button class="soft" type="button" onclick="openTheme()">🎨 Cores</button><button class="soft" id="logout" type="button">Sair</button><button class="avatar sm" id="hdr-avatar" type="button" onclick="editProfile()" title="Meu perfil" aria-label="Meu perfil">♡</button></div>
 </header>
-<section class="hero"><div><div class="eyebrow">BEM-VINDA AO SEU CANTINHO</div><h2>Tudo no seu tempo ✿</h2><p>Pequenos passos também te levam longe.<br>Escolha uma prioridade e comece por ela.</p><div class="stats"><div class="stat"><b id="pending">0</b><span>tarefas pendentes</span></div><div class="stat"><b id="completed">0</b><span>concluídas</span></div><div class="stat"><b id="habitsDone">0/0</b><span>hábitos de hoje</span></div></div></div><div class="flower big" style="font-size:62px;color:#d78eac;background:none;width:auto;height:auto">✿</div></section>
+<section class="hero"><div><div class="eyebrow">BEM-VINDA AO SEU CANTINHO</div><h2>Tudo no seu tempo ✿</h2><p>Pequenos passos também te levam longe.<br>Escolha uma prioridade e comece por ela.</p><div class="stats"><div class="stat"><b id="pending">0</b><span>tarefas pendentes</span></div><div class="stat"><b id="completed">0</b><span>concluídas</span></div><div class="stat"><b id="habitsDone">0/0</b><span>hábitos de hoje</span></div></div></div><div class="flower big" style="font-size:62px;color:var(--accent);background:none;width:auto;height:auto">✿</div></section>
 <div class="layout"><aside class="sidebar"><div class="side-title">♡ MENU PRINCIPAL</div><nav class="nav" id="nav"></nav></aside><main class="content" id="content"></main></div>
 <footer>feito com carinho, para uma vida mais leve ♡</footer>
 </div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card" id="modal-body"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -168,7 +217,7 @@ const SB_KEY=String(cfg.SUPABASE_PUBLISHABLE_KEY||"").trim();
 const configured=SB_URL&&SB_KEY&&!SB_URL.startsWith("COLE_AQUI")&&!SB_KEY.startsWith("COLE_AQUI");
 const sb=(configured&&window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
 
-const sections=[["Início","🏠"],["Agenda","🗓️"],["Tarefas","✅"],["Faculdade","🎓"],["Finanças","💰"],["Compromissos","💅"],["Hábitos","🌱"],["Compras","🛍️"]];
+const sections=[["Início","🏠"],["Agenda","🗓️"],["Tarefas","✅"],["Faculdade","🎓"],["Finanças","💰"],["Compromissos","💅"],["Hábitos","🌱"],["Compras","🛍️"],["Arquivos","📎"]];
 let current="Início";
 let user=null, canSync=false, saveTimer=null;
 
@@ -199,6 +248,9 @@ const DEFAULTS=()=>{const n=new Date();return{
   tasks:[{name:"Organizar as tarefas da faculdade",done:false},{name:"Conferir compromissos da semana",done:false},{name:"Separar documentos",done:true}],
   habits:[{id:"h1",name:"Beber água"},{id:"h2",name:"Ler ou estudar"},{id:"h3",name:"Fazer uma pausa para mim"},{id:"h4",name:"Organizar meu espaço"}],
   checks:{},
+  profile:{name:"",initials:"",bio:"",cover:""},
+  theme:{hue:335,sn:100,dark:false},
+  files:[],
   shopping:[{name:"Caderno",done:false},{name:"Canetas coloridas",done:false},{name:"Itens de higiene",done:false}],
   agenda:{},
   appts:[],
@@ -219,6 +271,9 @@ function norm(o){
   s.fac.courses=arr(s.fac.courses,[]); s.fac.evals=arr(s.fac.evals,[]);
   s.finance=Object.assign({},d.finance,s.finance||{});
   s.finance.income=arr(s.finance.income,[]); s.finance.items=arr(s.finance.items,[]); s.finance.topics=arr(s.finance.topics,d.finance.topics);
+  s.profile=Object.assign({},d.profile,(s.profile&&typeof s.profile==="object")?s.profile:{});
+  s.theme=Object.assign({},d.theme,(s.theme&&typeof s.theme==="object")?s.theme:{});
+  s.files=arr(s.files,[]);
   return s;
 }
 
@@ -307,7 +362,7 @@ function upcomingHtml(){
   return l.length?l.map(eventLine).join(""):'<p class="muted">Nenhum compromisso por vir. Aproveite! ♡</p>';
 }
 function renderHome(){
-  return `<h2>♡ Seu painel</h2><p class="sub">Sua vida organizada em um só lugar.</p>
+  return `${profileHtml()}<h2>♡ Seu painel</h2><p class="sub">Sua vida organizada em um só lugar.</p>
   ${calendarHtml()}
   ${card("Próximos compromissos",upcomingHtml())}
   ${card("Prioridades de hoje",taskList())}
@@ -534,8 +589,198 @@ function removeShop(i){S.shopping.splice(i,1);save();render()}
 
 // ---------- Render ----------
 function render(){
-  const map={"Início":renderHome,"Agenda":renderAgenda,"Tarefas":renderTasks,"Faculdade":renderFac,"Finanças":renderFin,"Compromissos":renderComp,"Hábitos":renderHabits,"Compras":renderShop};
+  const map={"Início":renderHome,"Agenda":renderAgenda,"Tarefas":renderTasks,"Faculdade":renderFac,"Finanças":renderFin,"Compromissos":renderComp,"Hábitos":renderHabits,"Compras":renderShop,"Arquivos":renderFiles};
   $("content").innerHTML=(map[current]||renderHome)();
+}
+
+// ---------- Janelas ----------
+function openModal(html){$("modal-body").innerHTML=html;$("modal").classList.remove("hidden")}
+function closeModal(){$("modal").classList.add("hidden");$("modal-body").innerHTML=""}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+// ---------- Cores ----------
+function applyTheme(t){
+  t=Object.assign({hue:335,sn:100,dark:false},t||{});
+  const r=document.documentElement;
+  r.style.setProperty("--h",t.hue);r.style.setProperty("--sn",t.sn);r.classList.toggle("dark",!!t.dark);
+  const m=document.querySelector('meta[name=theme-color]');
+  if(m)m.content=t.dark?"#1a1418":`hsl(${t.hue} ${Math.round(t.sn*.7)}% 90%)`;
+  try{localStorage.setItem("mlp_theme",JSON.stringify(t))}catch{}
+}
+try{applyTheme(JSON.parse(localStorage.getItem("mlp_theme")||"null"))}catch{applyTheme()}
+const PRESETS=[["Rosa",335,100],["Lilás",270,70],["Azul",210,80],["Verde",150,50],["Pêssego",22,100],["Cinza",0,0]];
+function hslToHex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))),x=v=>Math.round(255*v).toString(16).padStart(2,"0");return "#"+x(f(0))+x(f(8))+x(f(4))}
+function hexToHsl(hex){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}const l=(mx+mn)/2,s=d?d/(1-Math.abs(2*l-1)):0;return{h,s,l}}
+function openTheme(){
+  const t=S.theme;
+  openModal(`<h3>Cores do meu planner</h3>
+  <div class="swatches">${PRESETS.map(([n,h,sn])=>`<button type="button" class="sw ${t.hue===h&&t.sn===sn?'on':''}" style="background:hsl(${h} ${Math.round(sn*.6)}% 68%)" title="${n}" aria-label="${n}" onclick="setTheme(${h},${sn})"></button>`).join("")}</div>
+  <label style="display:flex;align-items:center;gap:12px;margin-top:18px">Uma cor só minha <input type="color" value="${hslToHex(t.hue,Math.round(t.sn*.6),68)}" onchange="setCustom(this.value)"></label>
+  <label class="chip" style="margin-top:14px;width:fit-content"><input type="checkbox" ${t.dark?'checked':''} onchange="setDark(this.checked)"> modo escuro</label>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="action" type="button" onclick="closeModal()">Pronto</button></div>`);
+}
+function setTheme(h,sn){S.theme.hue=h;S.theme.sn=sn;applyTheme(S.theme);save();openTheme()}
+function setCustom(hex){const c=hexToHsl(hex);S.theme.hue=Math.round(c.h);S.theme.sn=c.s<.12?0:100;applyTheme(S.theme);save();openTheme()}
+function setDark(v){S.theme.dark=!!v;applyTheme(S.theme);save()}
+
+// ---------- Perfil e capa ----------
+const BUCKET="planner-files",MAX_MB=10;
+let coverUrl="",coverAt=0;
+function initialsFrom(name,ini){
+  const v=String(ini||"").trim();if(v)return v.slice(0,3);
+  const n=String(name||"").trim().split(/\s+/).filter(Boolean);
+  return n.length?(n[0][0]+(n.length>1?n[n.length-1][0]:"")).toUpperCase():"♡";
+}
+const initialsOf=()=>initialsFrom(S.profile.name,S.profile.initials);
+function paintHeader(){const b=$("hdr-avatar");if(b)b.textContent=initialsOf()}
+async function compressImage(file,max){
+  const bmp=await createImageBitmap(file);
+  const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.85));
+  if(!blob)throw new Error("compress");
+  return blob;
+}
+async function loadCover(){
+  coverAt=Date.now();
+  const p=S.profile.cover;
+  if(!p||!sb||!user){coverUrl="";return}
+  const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(p,3600);
+  coverUrl=(!error&&data&&data.signedUrl)||"";
+}
+function profileHtml(){
+  if(S.profile.cover&&coverAt&&Date.now()-coverAt>50*60*1000)loadCover().then(()=>{if(current==="Início")render()});
+  const p=S.profile,bg=coverUrl?` style="background-image:url('${esc(coverUrl)}')"`:"";
+  return `<div class="profile"><div class="cover"${bg}></div><div class="profile-row"><div class="avatar lg" aria-hidden="true">${esc(initialsOf())}</div><div class="pinfo"><div class="pname">${esc(p.name||"Seu nome")}</div><div class="pbio">${esc(p.bio||"Toque em “Editar perfil” para escrever sua frase ✿")}</div></div><div class="profile-actions"><button class="soft" onclick="editProfile()">✎ Editar perfil</button></div></div></div>`;
+}
+function editProfile(){
+  const p=S.profile;
+  openModal(`<h3>Meu perfil</h3>
+  <form class="stack" onsubmit="return saveProfile(event)">
+    <div class="row" style="gap:14px"><div class="avatar lg" id="pv-avatar">${esc(initialsOf())}</div><span class="muted">Suas iniciais aparecem como foto de perfil.</span></div>
+    <label>Seu nome<input name="name" maxlength="40" value="${esc(p.name)}" placeholder="Como você quer ser chamada" oninput="pvInit(this.form)"></label>
+    <label>Iniciais (até 3 letras)<input name="initials" maxlength="3" value="${esc(p.initials)}" placeholder="Automático, pelo nome" oninput="pvInit(this.form)"></label>
+    <label>Frase ou bio<input name="bio" maxlength="80" value="${esc(p.bio)}" placeholder="Ex.: um passo de cada vez ✿"></label>
+    <label>Foto de capa<input type="file" name="cover" accept="image/*"></label>
+    ${p.cover?'<label class="chip" style="width:fit-content"><input type="checkbox" name="rmcover"> remover a capa atual</label>':""}
+    <p id="pf-msg" class="error" aria-live="polite"></p>
+    <div class="row" style="justify-content:flex-end"><button class="soft" type="button" onclick="closeModal()">Cancelar</button><button class="action" type="submit">Salvar</button></div>
+  </form>`);
+}
+function pvInit(f){$("pv-avatar").textContent=initialsFrom(f.elements.name.value,f.elements.initials.value)}
+async function setCover(file){
+  if(!sb||!user||!canSync)return false;
+  try{
+    const blob=await compressImage(file,1600);
+    const path=`${user.id}/cover-${Date.now()}.jpg`;
+    const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:"image/jpeg",upsert:false});
+    if(error){console.error(error);return false}
+    const old=S.profile.cover;S.profile.cover=path;
+    if(old)sb.storage.from(BUCKET).remove([old]);
+    await loadCover();return true;
+  }catch(err){console.error(err);return false}
+}
+async function saveProfile(e){
+  e.preventDefault();
+  const f=e.target,msg=$("pf-msg"),p=S.profile,file=f.elements.cover.files[0];
+  p.name=f.elements.name.value.trim();p.initials=f.elements.initials.value.trim();p.bio=f.elements.bio.value.trim();
+  if(f.elements.rmcover&&f.elements.rmcover.checked&&!file){
+    const old=p.cover;p.cover="";coverUrl="";
+    if(old&&sb)sb.storage.from(BUCKET).remove([old]);
+  }
+  if(file){
+    msg.textContent="Enviando a capa...";
+    if(!(await setCover(file))){msg.textContent="Não foi possível enviar a capa. Tente outra imagem.";save();paintHeader();return false}
+  }
+  save();paintHeader();closeModal();render();return false;
+}
+
+// ---------- Arquivos ----------
+const FILE_CATS=["Faculdade","Saúde","Finanças","Pessoal","Outros"];
+const ACCEPT="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip";
+ui.fileCat="Todos";
+function fileIcon(f){const s=(f.type||"")+(f.name||"").toLowerCase();if((f.type||"").startsWith("image/"))return"🖼️";if(/pdf/.test(s))return"📕";if(/word|\.docx?$/.test(s))return"📘";if(/sheet|excel|\.xlsx?$|\.csv$/.test(s))return"📗";if(/presentation|powerpoint|\.pptx?$/.test(s))return"📙";if(/zip/.test(s))return"🗜️";return"📄"}
+function fmtSize(b){return b<1024?b+" B":b<1048576?Math.round(b/1024)+" KB":(b/1048576).toFixed(1).replace(".",",")+" MB"}
+function renderFiles(){
+  const cats=["Todos",...FILE_CATS];
+  const list=S.files.filter(f=>ui.fileCat==="Todos"||f.cat===ui.fileCat).sort((a,b)=>(b.added+b.id).localeCompare(a.added+a.id));
+  const total=S.files.reduce((a,f)=>a+(f.size||0),0);
+  const defCat=ui.fileCat!=="Todos"?ui.fileCat:"Pessoal";
+  const form=canSync?`<form class="stack" onsubmit="return uploadFiles(event)"><div class="form-grid"><label class="span2">Arquivos<input type="file" name="files" multiple required accept="${ACCEPT}"></label><label>Pasta<select name="cat">${FILE_CATS.map(c=>`<option ${c===defCat?'selected':''}>${c}</option>`).join("")}</select></label></div><p class="muted">Até ${MAX_MB} MB por arquivo. Imagens, PDF, Word, Excel, PowerPoint, texto e ZIP.</p><p id="file-msg" class="error" aria-live="polite"></p><div><button class="action" type="submit">Enviar</button></div></form>`:'<p class="muted">Sem conexão com a nuvem. Recarregue a página para enviar arquivos.</p>';
+  return `<h2>♡ Meus arquivos</h2><p class="sub">Documentos, comprovantes e PDFs guardados com segurança. Só você vê os seus.</p>
+  ${card("Enviar arquivos",form)}
+  <div class="tabs">${cats.map(c=>`<button class="${ui.fileCat===c?'active':''}" onclick="fileCat('${c}')">${c}</button>`).join("")}</div>
+  ${card(`${list.length} ${list.length===1?"arquivo":"arquivos"}`,list.length?list.map(f=>`<div class="task"><span class="file-ico">${fileIcon(f)}</span><span class="t">${esc(f.name)}<small>${esc(f.cat)} · ${fmtSize(f.size||0)} · ${fmtDate(f.added)}</small></span><button class="soft" onclick="openFile('${f.id}')">Abrir</button><button class="soft" onclick="openFile('${f.id}',true)">Baixar</button><button class="soft" onclick="delFile('${f.id}')">×</button></div>`).join(""):'<p class="muted">Nenhum arquivo aqui ainda ♡</p>',`<span class="muted">${fmtSize(total)} usados</span>`)}`;
+}
+function fileCat(c){ui.fileCat=c;render()}
+async function uploadFiles(e){
+  e.preventDefault();
+  const f=e.target,files=[...f.elements.files.files],cat=f.elements.cat.value,msg=$("file-msg"),btn=f.querySelector("button[type=submit]");
+  if(!files.length||!sb||!user||!canSync)return false;
+  btn.disabled=true;let ok=0;const fail=[];
+  for(const file of files){
+    msg.className="error";msg.textContent=`Enviando ${file.name}...`;
+    if(file.size>MAX_MB*1048576){fail.push(`${file.name} (maior que ${MAX_MB} MB)`);continue}
+    const safe=file.name.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9._-]/g,"_");
+    const path=`${user.id}/docs/${uid()}-${safe}`;
+    const {error}=await sb.storage.from(BUCKET).upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});
+    if(error){console.error(error);fail.push(file.name);continue}
+    S.files.push({id:uid(),name:file.name,size:file.size,type:file.type,path,cat,added:todayStr()});ok++;
+  }
+  save();render();
+  const m=$("file-msg");
+  if(m){
+    if(fail.length){m.className="error";m.textContent=`Não foi possível enviar: ${fail.join(", ")}`}
+    else if(ok){m.className="error ok";m.textContent=`${ok} ${ok===1?"arquivo enviado":"arquivos enviados"} ♡`}
+  }
+  return false;
+}
+async function openFile(id,dl){
+  const f=S.files.find(x=>x.id===id);if(!f||!sb)return;
+  const w=dl?null:window.open("","_blank");
+  const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(f.path,300,dl?{download:f.name}:undefined);
+  if(error||!data){if(w)w.close();alert("Não foi possível abrir o arquivo agora.");return}
+  if(w)w.location.href=data.signedUrl;else location.href=data.signedUrl;
+}
+async function delFile(id){
+  const f=S.files.find(x=>x.id===id);if(!f||!confirm(`Excluir "${f.name}"?`))return;
+  if(sb){const {error}=await sb.storage.from(BUCKET).remove([f.path]);if(error){console.error(error);alert("Não foi possível excluir agora.");return}}
+  S.files=S.files.filter(x=>x.id!==id);save();render();
+}
+
+// ---------- Entrada (entrar, criar conta, esqueci a senha) ----------
+let gateMode="login";
+const gateMsg=(t,ok)=>{const el=$("gate-error");el.textContent=t;el.className="error"+(ok?" ok":"")};
+function setGate(m){
+  gateMode=m;const s=m==="signup";
+  $("login-btn").textContent=s?"Criar minha conta":"Entrar";
+  $("gate-sub").textContent=s?"Crie sua conta para ter o seu próprio planner.":"Entre para abrir o seu cantinho.";
+  $("gate-toggle").textContent=s?"Já tenho conta":"Criar conta nova";
+  $("gate-forgot").classList.toggle("hidden",s);
+  $("login-password").autocomplete=s?"new-password":"current-password";
+  $("login-password").placeholder=s?"mínimo 8 caracteres":"sua senha";
+  gateMsg("");
+}
+function toggleGate(){setGate(gateMode==="login"?"signup":"login")}
+async function forgotPassword(){
+  if(!sb)return;
+  const email=$("login-email").value.trim();
+  if(!email){gateMsg("Digite seu e-mail acima e toque de novo em “Esqueci minha senha”.");return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  if(error){console.error(error);gateMsg("Não foi possível enviar agora. Tente de novo em alguns minutos.");return}
+  gateMsg("Se esse e-mail tiver conta, enviamos o link para criar uma senha nova ♡",true);
+}
+function openRecovery(){
+  openModal(`<h3>Criar nova senha</h3><form class="stack" onsubmit="return saveNewPassword(event)"><label>Nova senha<input name="pw" type="password" minlength="8" required autocomplete="new-password" placeholder="mínimo 8 caracteres"></label><p id="pw-msg" class="error"></p><div class="row" style="justify-content:flex-end"><button class="action" type="submit">Salvar senha</button></div></form>`);
+}
+async function saveNewPassword(e){
+  e.preventDefault();
+  const pw=new FormData(e.target).get("pw"),m=$("pw-msg");
+  const {error}=await sb.auth.updateUser({password:pw});
+  if(error){console.error(error);m.textContent="Não foi possível salvar. Tente outra senha.";return false}
+  closeModal();alert("Senha atualizada ♡");return false;
 }
 
 // ---------- Entrada com senha ----------
@@ -545,33 +790,51 @@ async function showApp(){
   setStatus("Carregando...");
   await pullCloud();
   ui.calSel=todayStr();
+  applyTheme(S.theme);paintHeader();
   nav();render();stats();
+  loadCover().then(()=>{if(current==="Início")render()});
 }
 function toGate(){
-  user=null;canSync=false;S=DEFAULTS();
+  user=null;canSync=false;S=DEFAULTS();coverUrl="";coverAt=0;
+  closeModal();
   $("app").classList.add("hidden");
   $("gate").classList.remove("hidden");
 }
 $("login-form").addEventListener("submit",async(e)=>{
   e.preventDefault();
   if(!sb)return;
-  const btn=$("login-btn");
+  const email=$("login-email").value.trim(),password=$("login-password").value,btn=$("login-btn");
   btn.disabled=true;
-  $("gate-error").textContent="Entrando...";
-  const {data,error}=await sb.auth.signInWithPassword({email:$("login-email").value.trim(),password:$("login-password").value});
-  btn.disabled=false;
-  if(error){$("gate-error").textContent="E-mail ou senha incorretos.";return}
-  $("gate-error").textContent="";
-  $("login-password").value="";
-  user=data.user;
-  await showApp();
+  try{
+    if(gateMode==="signup"){
+      if(password.length<8){gateMsg("A senha precisa ter pelo menos 8 caracteres.");return}
+      gateMsg("Criando sua conta...");
+      const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+      if(error){
+        console.error(error);
+        gateMsg(/registered|already/i.test(error.message)?"Esse e-mail já tem conta. Toque em “Já tenho conta”.":/password/i.test(error.message)?"Essa senha é fraca. Tente outra, com letras e números.":"Não foi possível criar a conta agora. Tente de novo em alguns minutos.");
+        return;
+      }
+      if(data&&data.session){$("login-password").value="";gateMsg("");user=data.user;await showApp();return}
+      setGate("login");
+      gateMsg("Quase lá! Enviamos um e-mail para confirmar sua conta. Depois é só entrar ♡",true);
+      return;
+    }
+    gateMsg("Entrando...");
+    const {data,error}=await sb.auth.signInWithPassword({email,password});
+    if(error){gateMsg(/confirm/i.test(error.message)?"Confirme seu e-mail pelo link que enviamos e tente de novo.":"E-mail ou senha incorretos.");return}
+    gateMsg("");$("login-password").value="";user=data.user;await showApp();
+  }finally{btn.disabled=false}
 });
 $("logout").addEventListener("click",async()=>{
   if(saveTimer){clearTimeout(saveTimer);await pushCloud()}
   if(sb)await sb.auth.signOut();
   toGate();
 });
-if(sb)sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_OUT"&&user)toGate()});
+if(sb)sb.auth.onAuthStateChange((ev)=>{
+  if(ev==="SIGNED_OUT"&&user)toGate();
+  if(ev==="PASSWORD_RECOVERY")setTimeout(openRecovery,0);
+});
 
 (async()=>{
   if(!sb){$("gate-error").textContent="Antes de entrar, confira os dados do arquivo config.js.";return}
